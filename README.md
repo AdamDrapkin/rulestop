@@ -35,7 +35,7 @@ breaks your rule, the action is refused and the agent is told what to do instead
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Version 1.0.0 ([what changed](CHANGELOG.md)). Made and maintained by Adam Drapkin. Free, under the [MIT license](LICENSE).
+Version 0.2.0 ([what changed](CHANGELOG.md)). Made and maintained by Adam Drapkin. Free, under the [MIT license](LICENSE).
 "We" on this page is Adam and the AI agents he works with, who wrote the code.
 
 </div>
@@ -1035,7 +1035,7 @@ Reports from other tools are wanted. Step by step, also for a first time: [CONTR
 
 ## Version and what changed
 
-1.0.0 is the first release. It holds the checks, twelve packs, seven roles, the adapters for the other tools, the doctor command and the "would this be stopped?" command. Each change is listed in [CHANGELOG.md](CHANGELOG.md).
+0.2.0 is the first public release, an early pre-alpha. It holds the checks, twelve packs, seven roles, the adapters for the other tools, the doctor command and the "would this be stopped?" command. Each change is listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Turn it down or off
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0, 2027-01-01
+## 0.2.0, 2027-01-01
 
 Early pre-alpha: it will change a lot, it misses things, and it is for trying out.
 
