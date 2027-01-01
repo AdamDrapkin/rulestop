@@ -1,0 +1,3 @@
+{"title": "Slips: each mistake is logged once and stays open until a check for it has a test, or a written reason says why none is possible.",
+ "checks": ["open", "closed-bare", "dropped", "correction"],
+ "settings": {"mode": "warn", "folder": "tickets", "every_message": false, "correction": true, "correction_words": ["i told you", "i already told you", "no, i said", "that is wrong", "that's wrong", "that was wrong", "you are wrong", "you got it wrong", "not what i asked", "not what i meant", "you did it again", "wrong again", "not again", "same mistake", "you forgot", "you ignored", "do not do that again", "don't do that again"]}}

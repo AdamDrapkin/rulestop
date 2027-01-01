@@ -1,0 +1,4 @@
+# Every text file is checked out with Unix line endings, so shell scripts and git hooks run on Windows too.
+* text=auto eol=lf
+*.sh text eol=lf
+scripts/githooks/* text eol=lf

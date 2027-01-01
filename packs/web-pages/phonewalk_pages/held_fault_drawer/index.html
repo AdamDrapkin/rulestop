@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brayford Cycles</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;font:18px/1.5 sans-serif;color:#222;background:#fff;overflow-wrap:anywhere}
+h1,h2{line-height:1.2;padding:0 16px}p,.pad{padding:0 16px}ul{padding-left:36px;padding-right:16px}
+img{max-width:100%;height:auto;display:block}
+button,.btn{min-height:48px;min-width:48px;font:inherit;padding:8px 16px;border:1px solid #555;background:#eee;color:#111;border-radius:6px}
+nav a,footer a,.btn{display:flex;align-items:center;min-height:48px;padding:4px 16px}
+header{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-bottom:1px solid #ccc;z-index:5}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:260px;background:#f6f6f6;transform:translateX(-100%);visibility:hidden;z-index:20;overflow:auto;padding:8px}
+#drawer.open{transform:none;visibility:visible}
+dialog{width:min(320px,92vw);border:2px solid #444;border-radius:8px}
+</style></head><body>
+<header><button id="side-open" aria-expanded="false" aria-controls="drawer">Menu</button><strong>Brayford Cycles</strong></header><aside id="drawer"><nav><a href="index.html">Shop</a><a href="visit.html">Visit</a></nav></aside><h1>Bicycles mended</h1><img src="photo.svg" width="600" height="300" alt="A bunch of flowers"><p><button id="care-btn">Care tips</button></p><dialog id="care"><p>Trim the stems and change the water every two days.</p><button id="care-close">Close</button></dialog><p>Every order is made by hand on the morning it leaves the shop.</p><p>We deliver across the old town and the harbour streets on weekdays.</p><p>Call in and talk to us about what you have in mind; there is no charge for advice.</p><p>Seasonal stock changes often, so ask what arrived this week.</p><p>Every order is made by hand on the morning it leaves the shop.</p><p>We deliver across the old town and the harbour streets on weekdays.</p><p>Call in and talk to us about what you have in mind; there is no charge for advice.</p><p>Seasonal stock changes often, so ask what arrived this week.</p><p id="warranty" style="font-size:12px">Repairs are guaranteed for ninety days on parts we fit ourselves.</p><footer><a href="index.html">Home page</a><a id="foot-privacy" href="visit.html" style="display:inline-block;min-height:0;padding:0;font-size:13px;line-height:16px">Privacy</a></footer>
+<script>
+var d=document.getElementById('drawer'),o=document.getElementById('side-open');
+function set(v){d.classList.toggle('open',v);o.setAttribute('aria-expanded',v)}
+o.onclick=function(){set(true)};
+var c=document.getElementById('care');document.getElementById('care-btn').onclick=function(){c.showModal()};document.getElementById('care-close').onclick=function(){c.close()};
+</script></body></html>

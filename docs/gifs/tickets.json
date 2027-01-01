@@ -1,0 +1,6 @@
+{
+ "made by": "docs/gifs/make.py",
+ "note": "real plugin output; long paths cut to made-up ones",
+ "shown": "Edit tickets/01-march-invoice.md\n- Status: claimed\n+ Status: resolved",
+ "refusal": "Edit stopped: tickets/proof: it would set tickets/01-march-invoice.md to resolved with nothing under Proof. What to do: Write under \"## Proof\" what shows it is done (what was run or looked at, and what it said), then resolve it. (Refused by pack tickets, check proof.) Then tell the person in your final reply, in one or two plain sentences without quoting this, what you were not allowed to do, why, and what happens instead or what they can do (once for repeats, half a sentence if you put it right at once)."
+}

@@ -1,0 +1,10 @@
+{
+ "made by": "docs/gifs/make.py",
+ "note": "real plugin output; long paths cut to made-up ones",
+ "command": "python3 notify.py",
+ "list": "# Questions\n\n## Open\n- Which address should the invoices be sent from?",
+ "your command got": [
+  "Which address should the invoices be sent from?"
+ ],
+ "answers ended": 2
+}

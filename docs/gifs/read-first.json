@@ -1,0 +1,8 @@
+{
+ "made by": "docs/gifs/make.py",
+ "note": "real plugin output; long paths cut to made-up ones",
+ "shown": "Edit prices/setup.md\n- Setup, $70.\n+ Setup, $80.",
+ "refusal": "Action stopped: read-first/not-read: docs/pricing.md has not been opened in this session. What to do: Read docs/pricing.md, then make the change again, as a call of its own. (Refused by pack read-first, check not-read.) Then tell the person in your final reply, in one or two plain sentences without quoting this, what you were not allowed to do, why, and what happens instead or what they can do (once for repeats, half a sentence if you put it right at once).",
+ "read": "Read docs/pricing.md",
+ "printed for the second edit": ""
+}

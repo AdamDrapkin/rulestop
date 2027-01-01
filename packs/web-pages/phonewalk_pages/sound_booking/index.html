@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkfield Bike Repair</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 sans-serif;color:#111;background:#fff}
+main{padding:16px}h1{font-size:26px;line-height:1.25}h2{font-size:21px}img{max-width:100%;height:auto}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;margin:4px 0;padding:8px 16px;font:inherit;color:#111;background:#eee;border:1px solid #555;text-decoration:none}body{overflow-wrap:anywhere}
+body{padding-bottom:80px}.scroll{overflow-x:auto}td,th{white-space:nowrap;padding:8px 14px;border:1px solid #999}
+#sheet{position:fixed;inset:0;background:#fff;padding:16px;overflow:auto;z-index:3}
+.call{position:fixed;bottom:0;left:0;right:0;height:64px;padding:4px 16px;background:#fff;border-top:1px solid #999;display:flex}
+.call .btn{flex:1}
+</style>
+</head>
+<body>
+<main>
+<h1>Larkfield Bike Repair</h1>
+<p>Our booking code for the spring service is below.</p>
+<p>LARKFIELDSPRINGSERVICEBOOKINGREFERENCE2026FRONTANDREARWHEELS</p>
+<div class="scroll" tabindex="0"><table><tr><th>Job</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+<tr><td>Brakes</td><td>Morning</td><td>Morning</td><td>Closed</td><td>Evening</td><td>Morning</td></tr></table></div>
+<p><button id="open" type="button">Price list</button></p>
+<div id="sheet" role="dialog" aria-label="Price list" hidden><button id="shut" type="button">Close</button><p>Tube change: 9. Tune-up: 30.</p></div>
+<p>Workshop. Visit 1 of our made-up week has its own short note here.</p>
+<p>Workshop. Visit 2 of our made-up week has its own short note here.</p>
+<p>Workshop. Visit 3 of our made-up week has its own short note here.</p>
+<p>Workshop. Visit 4 of our made-up week has its own short note here.</p>
+<p>Workshop. Visit 5 of our made-up week has its own short note here.</p>
+<p>Workshop. Visit 6 of our made-up week has its own short note here.</p>
+<p>Workshop. Visit 7 of our made-up week has its own short note here.</p>
+<p>Workshop. Visit 8 of our made-up week has its own short note here.</p>
+<p>Workshop. Visit 9 of our made-up week has its own short note here.</p>
+<p>Workshop. Visit 10 of our made-up week has its own short note here.</p>
+<p>Workshop. Visit 11 of our made-up week has its own short note here.</p>
+<p>Workshop. Visit 12 of our made-up week has its own short note here.</p>
+<p>The last line of the page stays clear of the bar.</p>
+</main>
+<div class="call"><a class="btn" href="tel:+15550111">Call</a></div>
+<script>
+var s=document.getElementById("sheet")
+document.getElementById("open").onclick=function(){s.hidden=false}
+document.getElementById("shut").onclick=function(){s.hidden=true}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")s.hidden=true})
+</script>
+</body>
+</html>

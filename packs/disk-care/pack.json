@@ -1,0 +1,3 @@
+{"title": "Disk care: lists old work copies of this project and old temp folders of Claude Code, and removes them only when you run the command it prints.",
+ "checks": ["remove-by-agent", "low-space"],
+ "settings": {"mode": "warn", "min_free_gb": 10}}

@@ -1,0 +1,61 @@
+name: lock
+
+# Started by hand only. The locked mode against a scripted agent (tests/lock/): no model, account, key or secret.
+# The runtime is installed here, on the runner, and nowhere else. Each system is run twice, with a masked key and
+# without one, since masking makes the runtime open TLS itself.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lock:
+    name: lock (${{ matrix.os }}, ${{ matrix.key }} key)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-26.04, macos-latest]
+        key: [masked, unmasked]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # Ubuntu 24.04 stops an ordinary user from making the namespaces the runtime's box is made of; 26.04 also
+      # ships an AppArmor profile for bubblewrap that does, which is swapped for the one on Claude Code's page
+      - name: What the runtime needs on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap socat ripgrep
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          sudo aa-status 2>/dev/null | grep -i bwrap || echo "no bwrap profile"
+          grep -ls bwrap /etc/apparmor.d/* || true
+          if sudo test -e /etc/apparmor.d/bwrap-userns-restrict; then
+            sudo apparmor_parser -R /etc/apparmor.d/bwrap-userns-restrict
+            printf "abi <abi/4.0>,\ninclude <tunables/global>\nprofile bwrap /usr/bin/bwrap flags=(unconfined) {\n  userns,\n}\n" | sudo tee /etc/apparmor.d/bwrap
+            sudo apparmor_parser -r /etc/apparmor.d/bwrap
+          fi
+      - name: The runtime, from its maker's npm package
+        run: npm install -g @anthropic-ai/sandbox-runtime@0.0.84
+      - name: The lock's own tests
+        if: matrix.key == 'masked'
+        run: python -B -m unittest discover -s tests -p "test_lock.py"
+      - name: The scripted agent (ends with 1 on a way out that is not named, or an ordinary step that fails)
+        if: ${{ !cancelled() }}
+        run: python -B tests/lock/run.py --real ${{ matrix.key == 'unmasked' && '--no-mask' || '' }} --out lock-table
+      - name: Keep the table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lock-${{ matrix.os }}-${{ matrix.key }}
+          path: lock-table/
+          if-no-files-found: warn

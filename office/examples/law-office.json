@@ -1,0 +1,11 @@
+{
+  "rooms": [
+    {"name": "Partners", "words": ["coordinat", "manag"]},
+    {"name": "Intake", "words": ["intake", "client", "appointment", "schedul"]},
+    {"name": "Research", "words": ["research", "case law", "statute", "precedent"]},
+    {"name": "Drafting", "words": ["draft", "writ", "contract", "pleading", "document"]},
+    {"name": "Review", "words": ["review", "check", "proofread", "compliance", "cite"]},
+    {"name": "Accounts", "words": ["invoic", "bill", "trust account", "bookkeep", "time entr"]},
+    {"name": "Records"}
+  ]
+}

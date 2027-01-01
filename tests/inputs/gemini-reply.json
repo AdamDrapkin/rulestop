@@ -1,0 +1,13 @@
+{
+  "source": "https://geminicli.com/docs/hooks/reference/ and https://geminicli.com/docs/reference/tools/",
+  "input": {
+    "session_id": "s1",
+    "transcript_path": "/tmp/t.json",
+    "cwd": "/project",
+    "hook_event_name": "AfterAgent",
+    "timestamp": "2026-12-22T00:00:00Z",
+    "prompt": "do it",
+    "prompt_response": "Done.",
+    "stop_hook_active": false
+  }
+}

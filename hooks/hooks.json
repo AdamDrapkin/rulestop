@@ -1,0 +1,255 @@
+{
+  "description": "Checks that run only in projects where rulestop has been set up.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] || [ -d \"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\" ] || { d=$CLAUDE_PROJECT_DIR; until [ -f \"$d/.rulestop/enforcement.json\" ]; do n=${d%/*}; [ -n \"$n\" ] && [ \"$n\" != \"$d\" ] || exit 0; d=$n; done; }; P=python3; B=\"${CLAUDE_PLUGIN_ROOT}/scripts/backstop.py\"; I=$(cat); H=$(printf %s \"$I\" | head -c 4000); H=${H%%'\"tool_input\"'*}; case $H in *'\"tool_name\"'*) T=${H#*'\"tool_name\"'}; T=${T#*'\"'}; case ${T%%'\"'*} in Read|Glob|Grep|LS|ToolSearch|TodoWrite|TodoRead|TaskList|TaskGet|TaskOutput|NotebookRead|BashOutput|AskUserQuestion|ListMcpResourcesTool|ReadMcpResourceTool|Skill|WebSearch|WebFetch) N=${T%%'\"'*}; J=; case $N in Web*) J=$I ;; esac; case $J in *AKIA*|*gh?_*|*github_pat_*|*sk-*|*_live_*|*AIza*|*xox?-*|*PRIVATE\\ KEY*|*GOCSPX-*|*SG.*|*npm_*|*pypi-*|*glpat-*|*hf_*|*shp??_*|*dop_v1_*|*whsec_*|*hooks.slack.com*|*:AA*|*SK[0-9a-f][0-9a-f][0-9a-f]*|*gl??-*|*gl???-*|*xapp-*|*sb_secret_*|*do[or]_v1_*|*ASIA????????????????*) ;; *) M=\"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\"; D=$CLAUDE_PROJECT_DIR; d=$D; while [ ! -f \"$d/.rulestop/enforcement.json\" ]; do n=${d%/*}; [ -n \"$n\" ] && [ \"$n\" != \"$d\" ] || break; d=$n; done; g=; [ ! -f \"$D/.git\" ] || g=$(sed -n 's/^gitdir: *//p' \"$D/.git\" | tr '\\134' /); case $g in */.git/worktrees/*) g=${g%/.git/worktrees/*}; case $g in /*|?:*) ;; *) g=$D/$g ;; esac ;; *) g= ;; esac; t=; on=; for p in \"$D\" \"$d\" \"$g\"; do [ -n \"$p\" ] || continue; [ ! -f \"$p/.rulestop/enforcement.json\" ] || on=1; f=$p/.rulestop/checks.json; if [ -f \"$f\" ]; then c=$(tr -d '[:space:]' < \"$f\") || c=unread; case $c in *'{'[\\'a-z]*|*,\\'*|*'{“'*|*'{‘'*) t=\"$t\\\"tool\\\":\\\".\\\"\" ;; ''|'['*']') t=\"$t$c\" ;; *) t=\"$t\\\"tool\\\":\\\".\\\"\" ;; esac; fi; q=$(cd \"$p\" 2>/dev/null && pwd -P); m=$(K=\"${q:-$p}\" L=\"$p\" LC_ALL=C awk 'BEGIN { b = sprintf(\"%c\", 92); r = \"[\" b b \"/]\"; k = tolower(ENVIRON[\"K\"]); l = tolower(ENVIRON[\"L\"]); gsub(r, \"\", k); gsub(r, \"\", l) } { s = tolower($0); gsub(r, \"\", s); if (index(s, \"\\\"project\\\": \\\"\" k \"\\\"\") || index(s, \"\\\"project\\\": \\\"\" l \"\\\"\")) { gsub(b b, \"\"); print } }' \"$M\"/*.json 2>/dev/null); [ -z \"$m\" ] || { on=1; t=\"$t$m\"; }; done; [ -n \"$on\" ] || exit 0; t=$(printf %s \"$t\" | tr -d '[:space:]' | grep -o '\"tool\":\"[^\"]*\"'); A='(mcp__[A-Za-z0-9_.*-]*|[A-Za-z0-9_]*)'; printf '%s\\n' \"$t\" | grep -qE \"[\\\":|]$N[\\\"|]\" || printf %s \"$t\" | grep -qvE \"^\\\"tool\\\":\\\"$A([|]$A)*\\\"\\$\" || exit 0 ;; esac ;; esac ;; esac; case $(tail -n 2 \"$B\" 2>/dev/null) in *'# rulestop: whole'*) ;; *) N=\"${CLAUDE_PLUGIN_ROOT}/hooks/nopython.sh\"; case $(tail -n 2 \"$N\" 2>/dev/null) in *'# rulestop: whole'*) printf %s \"$I\" | sh \"$N\" backstop.py && exit 0; exit 2 ;; esac; echo '{\"systemMessage\": \"rulestop warning: scripts/backstop.py and hooks/nopython.sh are cut short or empty, so nothing is checked. Run claude plugin update rulestop@rulestop.\"}'; exit 0 ;; esac; printf %s \"$I\" | $P -BEsS \"$B\"; r=$?; [ $r -ne 0 ] || exit 0; $P -BEsS -c '' 2>/dev/null && exit 2; P=python; $P -BEsS -c '' 2>/dev/null && { printf %s \"$I\" | $P -BEsS \"$B\" || exit 2; exit 0; }; [ -f \"${d:-$CLAUDE_PROJECT_DIR}/.rulestop/enforcement.json\" ] || { h=$(cd \"$CLAUDE_PROJECT_DIR\" && { cygpath -wl \"$(pwd -P)\" 2>/dev/null | grep . || pwd -P; } | LC_ALL=C tr -d '\\134/'); g=$(printf %s \"$CLAUDE_PROJECT_DIR\" | LC_ALL=C tr -d '\\134/'); k='\"project\": \"'; e='\"'; cat \"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\"/*.json 2>/dev/null | LC_ALL=C tr -d '\\134/' | grep -qiF -e \"$k$h$e\" -e \"$k$g$e\"; } || exit 0; printf %s \"$I\" | sh \"${CLAUDE_PLUGIN_ROOT}/hooks/nopython.sh\" && exit 0; exit 2",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/packs.json\" ] || [ -f \"$CLAUDE_PROJECT_DIR/.git\" ] || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || { P=python; $P -BEsS -c '' 2>/dev/null || { sh \"${CLAUDE_PLUGIN_ROOT}/hooks/nopython.sh\" || exit 2; exit 0; }; }; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/backstop.py\"; [ $? -ne 2 ] || exit 2",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/packs.json\" ] || [ -f \"$CLAUDE_PROJECT_DIR/.git\" ] || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || { P=python; $P -BEsS -c '' 2>/dev/null || { sh \"${CLAUDE_PLUGIN_ROOT}/hooks/nopython.sh\" || exit 2; exit 0; }; }; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/backstop.py\"; [ $? -ne 2 ] || exit 2",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] || [ -d \"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\" ] || exit 0; I=$(cat); H=$(printf %s \"$I\" | head -c 4000); H=${H%%'\"tool_input\"'*}; case $H in *'\"tool_name\"'*) T=${H#*'\"tool_name\"'}; T=${T#*'\"'}; case ${T%%'\"'*} in Read|Glob|Grep|LS|WebSearch|WebFetch|ToolSearch|TodoWrite|TodoRead|TaskList|TaskGet|TaskOutput|NotebookRead|BashOutput|AskUserQuestion|ListMcpResourcesTool|ReadMcpResourceTool|Skill) exit 0 ;; esac ;; esac; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; printf %s \"$I\" | $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/guard.py\" || exit 0",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/events.py\" || exit 0",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] || [ -d \"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\" ] || { d=$CLAUDE_PROJECT_DIR; until [ -f \"$d/.rulestop/enforcement.json\" ]; do n=${d%/*}; [ -n \"$n\" ] && [ \"$n\" != \"$d\" ] || exit 0; d=$n; done; }; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/record.py\" || exit 0",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] || [ -d \"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\" ] || exit 0; I=$(cat); H=$(printf %s \"$I\" | head -c 4000); H=${H%%'\"tool_input\"'*}; case $H in *'\"tool_name\"'*) T=${H#*'\"tool_name\"'}; T=${T#*'\"'}; case ${T%%'\"'*} in Read|Glob|Grep|LS|WebSearch|WebFetch|ToolSearch|TodoWrite|TodoRead|TaskList|TaskGet|TaskOutput|NotebookRead|BashOutput|AskUserQuestion|ListMcpResourcesTool|ReadMcpResourceTool|Skill) exit 0 ;; esac ;; esac; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; printf %s \"$I\" | $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/guard.py\" || exit 0",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] || [ -d \"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\" ] || { d=$CLAUDE_PROJECT_DIR; until [ -f \"$d/.rulestop/enforcement.json\" ]; do n=${d%/*}; [ -n \"$n\" ] && [ \"$n\" != \"$d\" ] || exit 0; d=$n; done; }; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/record.py\" || exit 0",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/packs.json\" ] && grep -qE '\"(correction|every_message)\"[[:space:]]*:[[:space:]]*true' \"$CLAUDE_PROJECT_DIR/.rulestop/packs.json\" || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/packs/slips/checks.py\" prompt || exit 0",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$(find \"$CLAUDE_PROJECT_DIR/.rulestop/state/refused-again\" -mtime -8 2>/dev/null)\" ] || exit 0; I=$(cat); case $I in *[Mm]erge*|*[Pp]ush*|*[Dd]eploy*|*[Rr]elease*) ;; *) exit 0 ;; esac; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; printf %s \"$I\" | $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/seen.py\" message || exit 0",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -d \"$CLAUDE_PROJECT_DIR/.rulestop/words\" ] || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/words_kept.py\" hook || exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] || [ -d \"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\" ] || { d=$CLAUDE_PROJECT_DIR; until [ -f \"$d/.rulestop/enforcement.json\" ]; do n=${d%/*}; [ -n \"$n\" ] && [ \"$n\" != \"$d\" ] || exit 0; d=$n; done; }; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/reply_check.py\"",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -d \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins/data/rulestop-rulestop\" ] || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/organize.py\" stop",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/events.py\" || exit 0",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] || [ -d \"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\" ] || { d=$CLAUDE_PROJECT_DIR; until [ -f \"$d/.rulestop/enforcement.json\" ]; do n=${d%/*}; [ -n \"$n\" ] && [ \"$n\" != \"$d\" ] || exit 0; d=$n; done; }; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/reply_check.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/events.py\" || exit 0",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] && grep -qi '\\[always' \"$CLAUDE_PROJECT_DIR/RULES.md\" 2>/dev/null || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/pins.py\" || exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/events.py\" || exit 0",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/events.py\" || exit 0",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/enforcement.json\" ] && grep -qi '\\[always' \"$CLAUDE_PROJECT_DIR/RULES.md\" 2>/dev/null || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/pins.py\" || exit 0",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.git\" ] && [ ! -f \"$CLAUDE_PROJECT_DIR/.rulestop/packs.json\" ] || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/lib.py\" worktree-notes || exit 0",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -d \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins/data/rulestop-rulestop\" ] || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/organize.py\" start",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/packs.json\" ] || [ -n \"$(find \"$CLAUDE_PROJECT_DIR/.rulestop/state/refused-again\" -mtime -8 2>/dev/null)\" ] || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/handover.py\" start || exit 0",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "startup|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.rulestop/packs.json\" ] || exit 0; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/packs/slips/checks.py\" start || exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

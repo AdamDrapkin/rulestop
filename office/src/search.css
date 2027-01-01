@@ -1,0 +1,28 @@
+/* Search, over the whole office, in the dashboard's own glass. No motion unless the person's computer allows it. */
+#find{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;color:#fff;--amber:#FFD27A;--sec:rgb(255 255 255/.94);--hair:rgb(255 255 255/.14);background:rgb(var(--gd)/.82);-webkit-backdrop-filter:var(--gf);backdrop-filter:var(--gf)}
+#find[hidden],#find [hidden]{display:none!important}
+.find-head,.find-form,.find-said,.find-body{width:100%;max-width:760px}
+.find-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.find-head h2{font-size:40px;line-height:46px;font-weight:250}
+#find button,#find input{min-height:44px;min-width:44px;border-radius:12px;border:1px solid rgb(255 255 255/.28);padding:0 14px;font:500 15px/20px Archivo,system-ui,sans-serif;color:inherit;background:rgb(255 255 255/.08)}
+.find-form{flex:none;display:flex;flex-direction:column;gap:6px}
+.find-form label{font-size:13px;color:var(--sec)}
+#find input{width:100%;height:52px;font-size:18px;background:rgb(0 0 0/.34);cursor:text}
+#find input::-webkit-search-cancel-button{filter:invert(1)}
+.find-said{flex:none;min-height:20px;font-size:13px;color:var(--sec);overflow-wrap:anywhere}
+.find-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px}
+.find-body ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+#find button.find-hit{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:16px}
+#find button.find-hit:hover{background:rgb(255 255 255/.16)}
+.find-hit span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.find-hit .find-title{font-weight:700;font-size:16px;line-height:22px}
+.find-hit .find-line{color:var(--sec)}
+.find-hit .find-meta{font-size:12px;line-height:18px;color:var(--amber)}
+#find button.find-more{display:block;margin:12px auto}
+.find-none{padding:12px 2px;font-size:16px;line-height:24px}
+.find-here{outline:2px solid #FFD27A;outline-offset:2px;border-radius:10px}
+/* a light page turns its focus ring dark; this glass stays deep, so the ring here stays amber */
+#find :focus-visible{outline-color:var(--amber)}
+@media (prefers-reduced-motion:no-preference){#find button{transition:background-color .12s,scale .12s}#find button:active{scale:.98}}
+@media (max-width:600px){#find{padding:12px}.find-head h2{font-size:28px;line-height:34px}}
+#find .find-near{opacity:.75;padding:4px 0 8px;list-style:none}

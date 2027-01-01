@@ -1,0 +1,3 @@
+{"title": "Door keeper: what waits for you is kept in one list, and a new question runs one command you set yourself.",
+ "checks": ["command", "window", "writer", "shape", "question", "waiting"],
+ "settings": {"mode": "warn", "command": "", "questions_file": "QUESTIONS.md", "no_window": false, "may_open": [], "writers": [], "idle_minutes": 30, "shape": {}}}

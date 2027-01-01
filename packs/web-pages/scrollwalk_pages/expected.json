@@ -1,0 +1,11 @@
+{
+  "fault_shake": [{"kind": "shake", "id": "card"}],
+  "fault_scene_jump": [{"kind": "scene-jump", "id": "card"}],
+  "fault_early_start": [{"kind": "early-start", "id": "card"}],
+  "fault_bar_resize": [{"kind": "bar-resize", "id": "title"}],
+  "fault_long_frame": [{"kind": "long-frame", "id": ""}],
+  "fault_motion_kept": [{"kind": "motion-kept", "id": "card"}],
+  "sound_scene": [],
+  "sound_two_scenes": [],
+  "sound_plain": []
+}

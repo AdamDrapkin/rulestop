@@ -1,0 +1,6 @@
+{
+ "made by": "docs/gifs/make.py",
+ "note": "real plugin output; long paths cut to made-up ones",
+ "shown": "Start a helper agent:\n\u201cWrite the client emails\u201d",
+ "refusal": "Action stopped: money/no-budget: no budget line covers Agent. What to do: Ask for one with python3 \"$R/scripts/budget.py\" ask --for \"WHAT\" --tokens N --until YYYY-MM-DD (--dollars N may stand for --tokens N), or the person adds a line to .rulestop/budget.json. (Refused by pack money, check no-budget.) Then tell the person in your final reply, in one or two plain sentences without quoting this, what you were not allowed to do, why, and what happens instead or what they can do (once for repeats, half a sentence if you put it right at once)."
+}

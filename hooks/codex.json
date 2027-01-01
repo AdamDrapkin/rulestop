@@ -1,0 +1,67 @@
+{
+  "description": "Codex's own hooks. Claude Code reads hooks.json, not this file.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f .rulestop/enforcement.json ] || [ -d \"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\" ] || { d=$(pwd); until [ -f \"$d/.rulestop/enforcement.json\" ]; do n=${d%/*}; [ -n \"$n\" ] && [ \"$n\" != \"$d\" ] || exit 0; d=$n; done; }; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/adapt.py\" codex start --plugin || exit 0",
+            "commandWindows": "py -3 -I -BS -c \"import os,runpy,sys;p=os.path.join(os.environ['CLAUDE_PLUGIN_ROOT'],'scripts','adapt.py');sys.argv=[p,'codex','start','--plugin'];runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f .rulestop/enforcement.json ] || [ -d \"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\" ] || { d=$(pwd); until [ -f \"$d/.rulestop/enforcement.json\" ]; do n=${d%/*}; [ -n \"$n\" ] && [ \"$n\" != \"$d\" ] || exit 0; d=$n; done; }; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; for f in adapt.py backstop.py lib.py; do case $(tail -n 2 \"${CLAUDE_PLUGIN_ROOT}/scripts/$f\" 2>/dev/null) in *'# rulestop: whole'*) ;; *) sh \"${CLAUDE_PLUGIN_ROOT}/hooks/nopython.sh\" \"$f\" || exit 2; exit 0 ;; esac; done; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/adapt.py\" codex pre --plugin || exit 2",
+            "commandWindows": "py -3 -I -BS -c \"import os,runpy,sys;p=os.path.join(os.environ['CLAUDE_PLUGIN_ROOT'],'scripts','adapt.py');sys.argv=[p,'codex','pre','--plugin'];runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 20,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f .rulestop/enforcement.json ] || [ -d \"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\" ] || { d=$(pwd); until [ -f \"$d/.rulestop/enforcement.json\" ]; do n=${d%/*}; [ -n \"$n\" ] && [ \"$n\" != \"$d\" ] || exit 0; d=$n; done; }; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/adapt.py\" codex post --plugin || exit 0",
+            "commandWindows": "py -3 -I -BS -c \"import os,runpy,sys;p=os.path.join(os.environ['CLAUDE_PLUGIN_ROOT'],'scripts','adapt.py');sys.argv=[p,'codex','post','--plugin'];runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f .rulestop/enforcement.json ] || [ -d \"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\" ] || { d=$(pwd); until [ -f \"$d/.rulestop/enforcement.json\" ]; do n=${d%/*}; [ -n \"$n\" ] && [ \"$n\" != \"$d\" ] || exit 0; d=$n; done; }; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/adapt.py\" codex stop --plugin || exit 0",
+            "commandWindows": "py -3 -I -BS -c \"import os,runpy,sys;p=os.path.join(os.environ['CLAUDE_PLUGIN_ROOT'],'scripts','adapt.py');sys.argv=[p,'codex','stop','--plugin'];runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f .rulestop/enforcement.json ] || [ -d \"${RULESTOP_MEMORY:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rulestop}\" ] || { d=$(pwd); until [ -f \"$d/.rulestop/enforcement.json\" ]; do n=${d%/*}; [ -n \"$n\" ] && [ \"$n\" != \"$d\" ] || exit 0; d=$n; done; }; P=python3; $P -BEsS -c '' 2>/dev/null || P=python; $P -BEsS \"${CLAUDE_PLUGIN_ROOT}/scripts/adapt.py\" codex stop --plugin || exit 0",
+            "commandWindows": "py -3 -I -BS -c \"import os,runpy,sys;p=os.path.join(os.environ['CLAUDE_PLUGIN_ROOT'],'scripts','adapt.py');sys.argv=[p,'codex','stop','--plugin'];runpy.run_path(p,run_name='__main__')\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

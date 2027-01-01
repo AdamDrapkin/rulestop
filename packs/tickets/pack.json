@@ -1,0 +1,3 @@
+{"title": "Tickets: no work without one: a helper starts on a claimed ticket with a full job sheet, a ticket closes with proof, and a turn does not end with its work left.",
+ "checks": ["start", "job-sheet", "proof", "verdict", "work-left", "old-news"],
+ "settings": {"mode": "warn", "folder": "tickets", "free_kinds": ["explore", "claude-code-guide", "statusline-setup", "money-keeper"], "small_order_chars": 600, "verdict_before_merge": false}}

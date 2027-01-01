@@ -1,0 +1,5 @@
+{"title": "Web pages: looks at a page when it is written and at the site when it is deployed: unfilled placeholders, claims your facts file does not hold, search engine marks, pictures with no description, when you name a proof file, a page changed since it was looked at, and, when you name a site folder, links that lead nowhere and a site that does not build.",
+ "checks": ["placeholder", "fact", "noindex", "picture", "proof", "open", "guides", "badge", "privacy", "notfound", "share", "links", "build"],
+ "settings": {"mode": "warn", "facts": "", "preview_folders": [], "proof": "", "source": ["."], "also": [], "guides": [], "guides_note": "guides.md",
+              "site_folders": [], "build": "",
+              "markdown_folders": ["content", "pages", "posts", "blog", "_posts", "src", "site", "app"]}}

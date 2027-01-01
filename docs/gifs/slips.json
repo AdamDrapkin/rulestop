@@ -1,0 +1,9 @@
+{
+ "made by": "docs/gifs/make.py",
+ "note": "real plugin output; long paths cut to made-up ones",
+ "line": "- 2026-01-05 | the old price was on an invoice | no check yet | open",
+ "shown": "Edit tickets/slips.md\n- ... | no check yet | open\n+ ... | no check yet | closed",
+ "refusal": "1 check refused this call.\n1. Edit stopped: slips/closed-bare: a slip is closed with no test that is there and no reason: 2026-01-05 the old price was on an invoice What to do: Keep the line open, or write in it \"test: <file>\" naming the test that fails on the old mistake, or \"no check: <why none is possible>\". (Refused by pack slips, check closed-bare.)\nNote: Open slips note: slips/open: 1 still open: 2026-01-05 the old price was on an invoice What to do: Read them before you start.\nNone of this call ran, and it stays refused while any number above still applies. Then tell the person in your final reply, in one or two plain sentences without quoting this, what you were not allowed to do, why, and what happens instead or what they can do (once for repeats, half a sentence if you put it right at once).",
+ "fixed": "- 2026-01-05 | the old price was on an invoice | test: tests/test_price.py | closed",
+ "printed for the second edit": "{\"systemMessage\": \"rulestop warning: Open slips note: slips/open: 1 still open: 2026-01-05 the old price was on an invoice What to do: Read them before you start.\"}\n"
+}

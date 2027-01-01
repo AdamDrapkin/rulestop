@@ -1,0 +1,11 @@
+{
+  "rooms": [
+    {"name": "Leads", "words": ["coordinat", "manag"]},
+    {"name": "Planning", "words": ["plan", "architect", "roadmap"]},
+    {"name": "Code", "words": ["writes code", "build", "implement", "develop", "fix", "refactor"]},
+    {"name": "Testing", "words": ["test", "review", "verif", "debug"]},
+    {"name": "Operations", "words": ["deploy", "releas", "monitor", "incident", "infrastructure"]},
+    {"name": "Docs", "words": ["doc", "writ"]},
+    {"name": "Help desk"}
+  ]
+}

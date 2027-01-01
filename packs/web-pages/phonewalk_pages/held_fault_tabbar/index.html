@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saltmarsh</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;font:18px/1.5 sans-serif;color:#222;background:#fff;overflow-wrap:anywhere}
+h1,h2{line-height:1.2;padding:0 16px}p,.pad{padding:0 16px}ul{padding-left:36px;padding-right:16px}
+img{max-width:100%;height:auto;display:block}
+button,.btn{min-height:48px;min-width:48px;font:inherit;padding:8px 16px;border:1px solid #555;background:#eee;color:#111;border-radius:6px}
+nav a,footer a,.btn{display:flex;align-items:center;min-height:48px;padding:4px 16px}
+.hero{background:url(photo.svg) center/cover;height:180px}
+#tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid #999}
+#tabbar a{flex:1;min-height:76px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px}
+</style></head><body>
+<div class="hero" role="img" aria-label="Shop front"></div><h1 id="top">Saltmarsh Plant Co</h1><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="am">Morning</button><button role="tab" aria-selected="false" data-p="pm">Later</button></div><div id="am"><p>Primroses, bulbs in trays and potted mint.</p></div><div id="pm" hidden><p>Plant of the day with a clay pot.</p></div><div id="promo-line" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 16px">Friday delivery of two pots, with soil, canes and netting for the yard</div><h2 id="news">News</h2><p>Every order is made by hand on the morning it leaves the shop.</p><p>We deliver across the old town and the harbour streets on weekdays.</p><p>Call in and talk to us about what you have in mind; there is no charge for advice.</p><p>Seasonal stock changes often, so ask what arrived this week.</p><p>Every order is made by hand on the morning it leaves the shop.</p><p>We deliver across the old town and the harbour streets on weekdays.</p><p>Call in and talk to us about what you have in mind; there is no charge for advice.</p><p>Seasonal stock changes often, so ask what arrived this week.</p><p id="last-note">Please tell us about any allergy before ordering.</p><nav id="tabbar"><a href="#top">Menu</a><a href="#news">News</a><a href="visit.html">Visit</a></nav>
+<script>
+document.querySelectorAll('[role=tab]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[role=tab]').forEach(function(x){x.setAttribute('aria-selected',x===b)});['am','pm'].forEach(function(i){document.getElementById(i).hidden=i!==b.dataset.p})}});
+</script></body></html>

@@ -1,0 +1,4 @@
+{"title": "Safety: stops force pushes, deletes outside the project, wiping uncommitted work or an unmerged branch, showing a private key, and secrets going into files or commits.",
+ "checks": ["force-push", "delete-outside", "wipe-work", "secret", "key-read", "key-sent", "archive-first", "served"],
+ "settings": {"mode": "block", "may_delete_in": [], "archive_first": [], "archive_to": "archive",
+              "served_folders": [], "served_allowed": [], "my_git_hosts": []}}

@@ -1,0 +1,6 @@
+log/
+state/
+gate-log.tsv
+outreach-log.tsv
+do-not-contact.txt
+known-contacts.txt

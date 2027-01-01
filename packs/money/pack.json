@@ -1,0 +1,4 @@
+{"title": "Money: what was used, and a line approved before a job starts: names a paid action or a helper agent with no line, near or past its limit, or past its date.",
+ "checks": ["no-budget", "past-date", "past-limit", "not-known", "near-limit", "no-reason", "how-paid", "check-lost"],
+ "settings": {"mode": "warn", "keeper_up_to_tokens": 0, "keeper_up_to_dollars": 0, "money_tools": [], "say_how_paid": false, "paid_tools": "^Agent$|^mcp__.*__(generate_|purchase|checkout|create_checkout|create_order|buy_)[^_]*(_[^_]+)*$",
+              "paid_commands": ["claude -p", "claude --print"]}}

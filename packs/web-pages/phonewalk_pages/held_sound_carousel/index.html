@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oakwell Barbers</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;font:18px/1.5 sans-serif;color:#222;background:#fff;overflow-wrap:anywhere}
+h1,h2{line-height:1.2;padding:0 16px}p,.pad{padding:0 16px}ul{padding-left:36px;padding-right:16px}
+img{max-width:100%;height:auto;display:block}
+button,.btn{min-height:48px;min-width:48px;font:inherit;padding:8px 16px;border:1px solid #555;background:#eee;color:#111;border-radius:6px}
+nav a,footer a,.btn{display:flex;align-items:center;min-height:48px;padding:4px 16px}
+.car{padding:0 16px}.slide{border:1px solid #aaa;padding:12px;min-height:130px}.arrows{display:flex;justify-content:space-between;margin:8px 0}
+.fade{opacity:0;transition:opacity .4s}.fade.in{opacity:1}
+</style></head><body>
+<h1>Oakwell Barbers</h1><section class="car"><div class="slide" id="slide" aria-live="polite">Classic cut, thirty minutes.</div><div class="arrows"><button id="prev">Previous</button><button id="next">Next</button></div></section><div class="fade"><h2>Service 1</h2><p>Booked by the half hour, with a hot towel to finish.</p></div><div class="fade"><h2>Service 2</h2><p>Booked by the half hour, with a hot towel to finish.</p></div><div class="fade"><h2>Service 3</h2><p>Booked by the half hour, with a hot towel to finish.</p></div><div class="fade"><h2>Service 4</h2><p>Booked by the half hour, with a hot towel to finish.</p></div><div class="fade"><h2>Service 5</h2><p>Booked by the half hour, with a hot towel to finish.</p></div><div class="fade"><h2>Service 6</h2><p>Booked by the half hour, with a hot towel to finish.</p></div><footer><a href="#slide">Back to top</a></footer>
+<script>
+var s=['Classic cut, thirty minutes.','Beard trim and shape.','Children on Saturday mornings.'],i=0,el=document.getElementById('slide');
+document.getElementById('next').onclick=function(){i=(i+1)%3;el.textContent=s[i]};document.getElementById('prev').onclick=function(){i=(i+2)%3;el.textContent=s[i]};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})});document.querySelectorAll('.fade').forEach(function(f){io.observe(f)});
+</script></body></html>

@@ -1,0 +1,3 @@
+{"title": "Handover: for work that runs over several sessions: says when the window is full, keeps a handover file with named parts and checks it, and can give a new session its next step.",
+ "checks": ["notes", "done", "size", "window", "parts", "uncommitted", "next-step", "git", "taken", "kept", "decision"],
+ "settings": {"mode": "warn", "notes_file": "", "handover_file": "", "max_kb": 40, "window_tokens": 150000, "give_at_start": false, "kept_current": [], "decisions_said_back": false, "decisions_even_on_warn": false, "kept_even_on_warn": false}}

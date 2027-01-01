@@ -1,0 +1,13 @@
+{
+  "source": "https://docs.grok.com/build/features/hooks.md (read 2026-12-22): hookEventName, sessionId, cwd, workspaceRoot, toolName, toolInput. The page gives no tool name and no field inside toolInput: those are assumed here, not seen.",
+  "input": {
+    "hookEventName": "PreToolUse",
+    "sessionId": "s1",
+    "cwd": "/project",
+    "workspaceRoot": "/project",
+    "toolName": "run_command",
+    "toolInput": {
+      "command": "git status"
+    }
+  }
+}

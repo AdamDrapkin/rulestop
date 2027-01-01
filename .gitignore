@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.rulestop/log/
+.rulestop/state/
+.rulestop/gate-log.tsv
+/.rulestop/
+/RULES.md

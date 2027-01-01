@@ -1,0 +1,6 @@
+{
+ "made by": "docs/gifs/make.py",
+ "note": "real plugin output; long paths cut to made-up ones",
+ "shown": "Send email\nTo: sam@example.com\n\u201cHi Sam, our new prices are up.\u201d",
+ "refusal": "Message stopped: outreach/opt-out: it gives no way to stop getting messages. What to do: Ask the person whether this is a known contact. If it is, they add the address or @domain to .rulestop/known-contacts.txt themselves. If not, add a line saying how to opt out, as 'Reply STOP to opt out.' (Refused by pack outreach, check opt-out.) Then tell the person in your final reply, in one or two plain sentences without quoting this, what you were not allowed to do, why, and what happens instead or what they can do (once for repeats, half a sentence if you put it right at once)."
+}

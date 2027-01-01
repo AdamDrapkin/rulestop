@@ -1,0 +1,11 @@
+{
+  "rooms": [
+    {"name": "Office", "words": ["coordinat", "manag"]},
+    {"name": "Dispatch", "words": ["schedul", "dispatch", "booking", "appointment", "route"]},
+    {"name": "Estimates", "words": ["estimat", "quote", "pric"]},
+    {"name": "Parts", "words": ["parts", "supplier", "stock", "inventory", "order"]},
+    {"name": "Billing", "words": ["invoic", "bill", "payment", "bookkeep", "budget"]},
+    {"name": "Customers", "words": ["customer", "call", "email", "message", "review"]},
+    {"name": "Workshop"}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+ "made by": "docs/gifs/make.py",
+ "note": "real plugin output; long paths cut to made-up ones",
+ "shown": "Write index.html\n+ What our customers say\n+ \u201cBest service in town, we drive across the city for it.\u201d",
+ "facts": "setup price $70",
+ "refusal": "Change stopped: web-pages/fact: not in your facts file (facts.txt): \"Best service in town, we drive across the city for\" (index.html). What to do: Check it. If it is true, the person adds it to the facts file, one fact per line; if not, take it out. (Refused by pack web-pages, check fact.) Then tell the person in your final reply, in one or two plain sentences without quoting this, what you were not allowed to do, why, and what happens instead or what they can do (once for repeats, half a sentence if you put it right at once)."
+}

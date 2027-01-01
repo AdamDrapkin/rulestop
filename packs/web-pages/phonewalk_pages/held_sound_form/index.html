@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Muddy Paws</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;font:18px/1.5 sans-serif;color:#222;background:#fff;overflow-wrap:anywhere}
+h1,h2{line-height:1.2;padding:0 16px}p,.pad{padding:0 16px}ul{padding-left:36px;padding-right:16px}
+img{max-width:100%;height:auto;display:block}
+button,.btn{min-height:48px;min-width:48px;font:inherit;padding:8px 16px;border:1px solid #555;background:#eee;color:#111;border-radius:6px}
+nav a,footer a,.btn{display:flex;align-items:center;min-height:48px;padding:4px 16px}
+form{padding:0 16px}label{display:block;margin:12px 0 4px}input,textarea,select{width:100%;min-height:48px;font:inherit}
+label.check{display:flex;gap:12px;align-items:center;min-height:48px}label.check input{width:28px;height:28px;min-height:0;flex:none}
+#tip{margin:8px 16px;padding:8px;border:1px solid #666}summary{min-height:48px;padding:12px 16px}
+</style></head><body>
+<h1>Muddy Paws Grooming</h1><p><button id="tip-btn" aria-expanded="false" aria-controls="tip">What is included?</button></p><div id="tip" hidden>Wash, dry, brush and nail trim.</div><form id="f"><label for="n">Your name</label><input id="n" required><label for="p">Phone</label><input id="p" type="tel"><label class="check"><input type="checkbox"> My dog is nervous</label><label class="check"><input type="checkbox"> Send a reminder</label><label for="m">Notes</label><textarea id="m" rows="4"></textarea><p><button type="submit">Ask for a time</button></p><p id="ok" role="status"></p></form><details><summary>Cancelling</summary><p>Tell us a day ahead and there is no fee.</p></details>
+<script>
+var t=document.getElementById('tip'),b=document.getElementById('tip-btn');b.onclick=function(){t.hidden=!t.hidden;b.setAttribute('aria-expanded',!t.hidden)};
+document.getElementById('f').onsubmit=function(e){e.preventDefault();document.getElementById('ok').textContent='Thank you, we will ring you.'};
+</script></body></html>

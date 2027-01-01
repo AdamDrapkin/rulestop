@@ -1,0 +1,116 @@
+name: tests
+
+# Started by hand only. The person picks the systems: macOS runs only when chosen.
+on:
+  workflow_dispatch:
+    inputs:
+      systems:
+        description: Which systems to run on
+        type: choice
+        default: '["ubuntu-latest","windows-latest"]'
+        options:
+          - '["ubuntu-latest","windows-latest"]'
+          - '["ubuntu-latest"]'
+          - '["windows-latest"]'
+          - '["macos-latest"]'
+          - '["ubuntu-latest","windows-latest","macos-latest"]'
+      tests:
+        description: Only these test files (empty runs all)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    if: inputs.tests == ''
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.systems) }}
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -B tests/shard.py "${{ matrix.part }}" 12
+        shell: bash
+
+  some:
+    if: inputs.tests != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.systems) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -B tests/shard.py only
+        shell: bash
+        env:
+          TESTS: ${{ inputs.tests }}
+
+  # The tests that open pages skip in the twelve parts: no browser is set up there.
+  look:
+    if: inputs.tests == ''
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.systems) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: A browser and a page checker, outside the project
+        shell: bash
+        run: |
+          npm install --silent --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.66.1 axe-core@4.10.2
+          cd "$RUNNER_TEMP/pw"
+          if [ "$RUNNER_OS" = Linux ]; then npx playwright install --with-deps chromium; else npx playwright install chromium; fi
+          echo "RULESTOP_BROWSER_MODULES=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - run: python -B tests/shard.py only
+        shell: bash
+        env:
+          TESTS: test_look packs/web-pages/test_phonewalk.py packs/web-pages/test_phonewalk_safety.py packs/web-pages/test_scrollwalk.py
+
+  office:
+    if: inputs.tests == ''
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.systems) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: A browser for the office's own tests, outside the project
+        shell: bash
+        run: |
+          npm install --silent --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.66.1
+          cd "$RUNNER_TEMP/pw"
+          if [ "$RUNNER_OS" = Linux ]; then npx playwright install --with-deps chromium webkit; else npx playwright install chromium webkit; fi
+          echo "OFFICE_PLAYWRIGHT=$(node -p "require('url').pathToFileURL(require.resolve('playwright')).href")" >> "$GITHUB_ENV"
+      - name: The office tests (no Node is a failure)
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          if command -v node >/dev/null; then node --test $(git ls-files '*.test.mjs'); else echo "no Node here, so the office tests did not run" >&2; exit 1; fi

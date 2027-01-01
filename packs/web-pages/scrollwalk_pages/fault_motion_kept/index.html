@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>A made-up shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+<style>body{margin:0;font:18px/1.5 sans-serif}.intro,.after{height:100vh;height:100svh;padding:24px}
+.scene{height:300vh;height:300svh}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.card{position:absolute;left:40px;top:40px;width:220px;padding:24px;background:#dde;border-radius:12px}</style>
+</head><body>
+<!-- A made-up page for the scroll walk. Fault: it moves also for people who asked for less movement. -->
+<section class="intro"><h1>A made-up shop</h1><p>Scroll down.</p></section>
+<section class="scene"><div class="stage"><div class="card" id="card">Fresh flowers every morning.</div></div></section>
+<section class="after"><p>The end.</p></section>
+<script>
+const scene = document.querySelector('.scene'), card = document.getElementById('card')
+const calm = matchMedia('(prefers-reduced-motion: reduce)')
+// how far through the scene the scroll is, 0 to 1
+const through = () => Math.min(1, Math.max(0, -scene.getBoundingClientRect().top / (scene.offsetHeight - innerHeight)))
+const move = (y) => { card.style.transform = 'translateY(' + y + 'px)' }
+function onScroll(draw) { let due = false; addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; draw() }) } }, { passive: true }); draw() }
+onScroll(() => move(through() * 300))
+</script>
+</body></html>

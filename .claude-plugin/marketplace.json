@@ -1,0 +1,14 @@
+{
+  "name": "rulestop",
+  "description": "Turn written rules into checks that can refuse an action before it runs.",
+  "owner": {
+    "name": "Adam Drapkin"
+  },
+  "plugins": [
+    {
+      "name": "rulestop",
+      "source": "./",
+      "description": "Turn written rules into checks that can refuse an action before it runs."
+    }
+  ]
+}

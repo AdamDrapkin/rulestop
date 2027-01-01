@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copper Finch Cleaning</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 sans-serif;color:#111;background:#fff}
+main{padding:16px}h1{font-size:26px;line-height:1.25}h2{font-size:21px}img{max-width:100%;height:auto}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;margin:4px 0;padding:8px 16px;font:inherit;color:#111;background:#eee;border:1px solid #555;text-decoration:none}body{overflow-wrap:anywhere}
+.bar{padding:8px 16px}#panel{position:fixed;inset:0;background:#fff;padding:8px 16px;z-index:5}
+.top{position:relative;min-height:64px}.shine{position:absolute;inset:0;z-index:2}
+.promo{height:220px;background:#fd8;padding:16px}
+</style>
+</head>
+<body>
+<header class="bar"><button id="menu-btn" type="button">Menu</button></header>
+<div id="panel" hidden>
+<div class="top"><button id="shut" type="button">Close</button><div class="shine"></div></div>
+<p>Homes, offices and windows.</p>
+</div>
+<main>
+<h1>Copper Finch Cleaning</h1>
+<p>Tell us about your rooms and we will price them.</p>
+<p><button id="quote-btn" type="button">Get a quote</button></p>
+<p>Tidy. Visit 1 of our made-up week has its own short note here.</p>
+<p>Tidy. Visit 2 of our made-up week has its own short note here.</p>
+<p>Tidy. Visit 3 of our made-up week has its own short note here.</p>
+<p>Tidy. Visit 4 of our made-up week has its own short note here.</p>
+<p>Tidy. Visit 5 of our made-up week has its own short note here.</p>
+<p>Tidy. Visit 6 of our made-up week has its own short note here.</p>
+<p>Tidy. Visit 7 of our made-up week has its own short note here.</p>
+<p>Tidy. Visit 8 of our made-up week has its own short note here.</p>
+<p>Tidy. Visit 9 of our made-up week has its own short note here.</p>
+<p>Tidy. Visit 10 of our made-up week has its own short note here.</p>
+</main>
+<script>
+var p=document.getElementById("panel")
+document.getElementById("menu-btn").onclick=function(){p.hidden=false}
+document.getElementById("shut").onclick=function(){p.hidden=true}
+setTimeout(function(){var d=document.createElement("div");d.className="promo";d.textContent="Winter offer: ten off a first visit.";var m=document.querySelector("main");m.insertBefore(d,m.firstChild)},700)
+</script>
+</body>
+</html>

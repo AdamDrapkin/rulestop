@@ -1,0 +1,14 @@
+{
+  "source": "https://geminicli.com/docs/hooks/reference/ and https://geminicli.com/docs/reference/tools/",
+  "input": {
+    "session_id": "s1",
+    "transcript_path": "/tmp/t.json",
+    "cwd": "/project",
+    "hook_event_name": "BeforeTool",
+    "timestamp": "2026-12-22T00:00:00Z",
+    "tool_name": "run_shell_command",
+    "tool_input": {
+      "command": "git merge feature"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{"title": "Read first: files you name are opened in the session before the changes they cover.",
+ "checks": ["not-read"],
+ "settings": {"mode": "warn", "files": []},
+ "records": {"files": {"read": "text", "paths": "texts", "tools": "pattern"}}}

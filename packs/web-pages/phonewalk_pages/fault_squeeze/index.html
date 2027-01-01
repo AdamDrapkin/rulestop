@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fable Street Barbers</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 sans-serif;color:#111;background:#fff}
+main{padding:16px}h1{font-size:26px;line-height:1.25}h2{font-size:21px}img{max-width:100%;height:auto}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;margin:4px 0;padding:8px 16px;font:inherit;color:#111;background:#eee;border:1px solid #555;text-decoration:none}body{overflow-wrap:anywhere}
+#hours-card{height:80px;overflow:hidden;background:#eee;padding:0 8px}
+#slots{display:flex}#slots button{flex:1 1 0;min-width:0;padding:0;margin:0}.on{background:#9c9}
+</style>
+</head>
+<body>
+<main>
+<h1>Fable Street Barbers</h1>
+<div id="hours-card">Open Tuesday to Saturday from nine. Late chairs on Thursday.</div>
+<p>Pick a day of the month.</p>
+<div id="slots"><button type="button" onclick="this.classList.toggle('on')">1</button><button type="button" onclick="this.classList.toggle('on')">2</button><button type="button" onclick="this.classList.toggle('on')">3</button><button type="button" onclick="this.classList.toggle('on')">4</button><button type="button" onclick="this.classList.toggle('on')">5</button><button type="button" onclick="this.classList.toggle('on')">6</button><button type="button" onclick="this.classList.toggle('on')">7</button><button type="button" onclick="this.classList.toggle('on')">8</button></div>
+<p>Walk-ins are welcome when a chair is free.</p>
+</main>
+</body>
+</html>

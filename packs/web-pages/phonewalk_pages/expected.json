@@ -1,0 +1,20 @@
+{
+  "sound_shop": [],
+  "sound_gallery": [],
+  "sound_faq": [],
+  "sound_booking": [],
+  "fault_orders": [{"kind": "wide", "id": "ref-code"}, {"kind": "missing-picture", "id": "crate-pic"}, {"kind": "console-error", "id": ""}],
+  "fault_menu": [{"kind": "stuck-menu", "id": "menu-btn"}, {"kind": "dead-tap", "id": "quote-btn"}, {"kind": "jump", "id": ""}],
+  "fault_tiny": [{"kind": "small-text", "id": "terms"}, {"kind": "small-target", "id": "map-link"}, {"kind": "cut-text", "id": "motto"}],
+  "fault_overlay": [{"kind": "wide", "id": "fees"}, {"kind": "covers", "id": "cookie-bar"}],
+  "fault_turned": [{"kind": "covers", "id": "tall-head"}, {"kind": "small-text", "id": "tide-note"}],
+  "fault_squeeze": [{"kind": "cut-text", "id": "hours-card"}, {"kind": "small-target", "id": "slots"}],
+  "held_sound_drawer": [],
+  "held_sound_tabbar": [],
+  "held_sound_carousel": [],
+  "held_sound_form": [],
+  "held_fault_drawer": [{"kind": "stuck-menu", "id": "side-open"}, {"kind": "small-target", "id": "foot-privacy"}, {"kind": "small-text", "id": "warranty"}],
+  "held_fault_carousel": [{"kind": "dead-tap", "id": "next-btn"}, {"kind": "wide", "id": "price-table"}, {"kind": "missing-picture", "id": "work-pic"}],
+  "held_fault_tabbar": [{"kind": "covers", "id": "tabbar"}, {"kind": "cut-text", "id": "promo-line"}],
+  "held_fault_dialog": [{"kind": "stuck-menu", "id": "book-btn"}, {"kind": "console-error", "id": ""}, {"kind": "jump", "id": ""}]
+}

@@ -1,0 +1,14 @@
+{
+  "source": "https://docs.github.com/en/copilot/reference/hooks-reference (read 2026-12-22): the PreToolUse form and the tool names Bash, Write, Edit. The fields of create were not found: path and content are assumed, not seen.",
+  "input": {
+    "hook_event_name": "PreToolUse",
+    "session_id": "s1",
+    "timestamp": "2026-12-22T00:00:00Z",
+    "cwd": "/project",
+    "tool_name": "Write",
+    "tool_input": {
+      "path": "/project/notes.txt",
+      "content": "hello"
+    }
+  }
+}

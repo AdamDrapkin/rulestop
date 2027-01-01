@@ -1,0 +1,379 @@
+# Skipped tests
+
+## Python
+
+One line for each skip in the Python tests; `tests/test_skipped_list.py` holds this list to the sources. A line that names a class stands for all its tests. "Linux and macOS" means the tests workflow, started by hand, on those systems.
+
+- `packs/disk-care/test_keep.py::PointedAt`: skipped by its own mark, which reads: unittest.skipIf(WINDOWS, NO_TEMP)
+- `packs/disk-care/test_keep.py::PointedAt.test_something_mounted_inside`: skipped by its own mark, which reads: self.skipTest("this account cannot mount")
+- `packs/disk-care/test_keep.py::PointedAt.test_without_lsof_a_program_run_from_the_folder`: skipped by its own mark, which reads: unittest.skipUnless(sys.platform.startswith("linux"), "the way without lsof is for Linux")
+- `packs/disk-care/test_mend2.py::Meant`: skipped by its own mark, which reads: unittest.skipIf(WINDOWS, NOT_TOLD_THERE)
+- `packs/disk-care/test_mend2.py::Meant.bound`: skipped by its own mark, which reads: self.skipTest("this account cannot mount")
+- `packs/disk-care/test_mend2.py::Meant.test_a_servers_socket_without_lsof`: skipped by its own mark, which reads: unittest.skipUnless(LINUX, "without lsof is for Linux")
+- `packs/disk-care/test_mend2.py::Meant.test_named_by_a_relative_path`: skipped by its own mark, which reads: unittest.skipUnless(LINUX, "a program's folder is read from /proc")
+- `packs/disk-care/test_mend3.py::Further`: skipped by its own mark, which reads: unittest.skipIf(WINDOWS, NOT_TOLD_THERE)
+- `packs/disk-care/test_mend3.py::Further.mounted`: skipped by its own mark, which reads: self.skipTest("this account cannot mount so")
+- `packs/disk-care/test_mend3.py::Further.test_a_disk_image_in_use`: skipped by its own mark, which reads: self.skipTest("no file system can be made here")
+- `packs/disk-care/test_mend3.py::Further.test_a_relative_path_glued_to_an_option`: skipped by its own mark, which reads: unittest.skipUnless(LINUX, "a program's folder is read from /proc")
+- `packs/disk-care/test_mend3.py::Further.test_a_relative_path_inside_one_line_of_shell`: skipped by its own mark, which reads: unittest.skipUnless(LINUX, "a program's folder is read from /proc")
+- `packs/disk-care/test_mend3.py::Further.test_a_setting_that_holds_a_word_does_not_name_a_folder`: skipped by its own mark, which reads: unittest.skipUnless(LINUX, "a program's folder is read from /proc")
+- `packs/disk-care/test_mend3.py::Further.test_any_other_setting_still_names_it`: skipped by its own mark, which reads: unittest.skipUnless(LINUX, "a program's folder is read from /proc")
+- `packs/disk-care/test_mend3.py::Further.test_ordinary_words_and_options_still_go`: skipped by its own mark, which reads: unittest.skipUnless(LINUX, "a program's folder is read from /proc")
+- `tests/test_company_faults.py::AtOnce.test_a_job_finished_while_free_asks_stays_finished`: skipped by its own mark, which reads: unittest.skipUnless(os.name == "posix", "needs a terminal made by the test")
+- `tests/test_keep_dot2.py::KeepDot2.test_other_capitals_on_disk_are_said`: skipped by its own mark, which reads: self.skipTest("this file system does not tell capitals apart")
+- `tests/test_oneanswer.py::One.test_the_office_drops_a_retired_rule`: skipped by its own mark, which reads: unittest.skipUnless(shutil.which("node"), "no node")
+- `tests/test_company_faults.py::Cut`: skipped by its own mark, which reads: unittest.skipUnless(os.name == "posix", "a limit on file size stands in for a full disk")
+- `tests/test_slow_check.py::BusyMachine`: Windows has no alarm signal to cut a check short. Runs on: Linux and macOS.
+- `tests/test_slow_rules.py::SlowRuleFirst`: Windows has no alarm signal, and the hook line needs `sh`. Runs on: Linux and macOS.
+- `packs/disk-care/test_cannot.py::Untold.test_a_list_made_before_removes_nothing`: skipped on Windows, which does not say which folders programs are in. Runs on: Linux and macOS.
+- `packs/disk-care/test_go.py::Go`: Windows does not say which folders programs are in, so nothing is offered for removal. Runs on: Linux and macOS.
+- `packs/disk-care/test_keep.py::Copies.test_a_link_out_and_what_it_points_to`: Windows needs a right for links that an account does not have by default. Runs on: Linux and macOS.
+- `packs/disk-care/test_keep.py::Copies.test_a_program_is_in_it`: Windows does not say which folders programs are in. Runs on: Linux and macOS.
+- `packs/disk-care/test_keep.py::Leftovers.test_links_are_never_followed`: Windows needs a right for links that an account does not have by default. Runs on: Linux and macOS.
+- `packs/disk-care/test_keep.py::Leftovers.test_what_cannot_be_read`: needs a folder that cannot be read: not on Windows, and not as root. Runs on: Linux and macOS under an ordinary account, as on the workflow's runners.
+- `packs/disk-care/test_keep.py::Leftovers`: Claude Code's temp folder is not looked in on Windows. Runs on: Linux and macOS.
+- `packs/handover/test_many.py::OtherWaysToWriteOver.test_the_same_file_spelt_with_other_capitals`: needs a disk that takes two cases for one name. Runs on: a disk that takes two cases for one name (macOS or Windows).
+- `tests/test_entrance.py::Entrance.test_a_named_pipe_does_not_hold_the_check`: needs named pipes, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_load_fit.py::Fit.test_4_a_pipe_as_checks`: needs named pipes, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_load_fit.py::Fit.test_4_a_pipe_as_pack_json`: needs named pipes, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_entrance.py::Entrance.test_an_error_at_the_top_of_the_entrance_still_stops_through_the_hook_line`: runs the hook's own shell line, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_gonelock.py::GoneLock.test_a_link_that_leads_nowhere_ends_in_an_error_and_not_in_a_loop`: making a link needs a right Windows does not give everyone, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_gonelock.py::GoneLock.test_one_at_a_time_while_the_lock_file_is_taken_away`: Windows cannot remove a file another run holds open, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_lastline.py::Broken.test_out_of_time_is_never_a_pass`: the alarm that ends a slow check is not there on Windows. Runs on: Linux and macOS.
+- `tests/test_launch_lines.py::LaunchLines.test_a_planted_sitecustomize_is_not_run`: needs a sh. Runs on: computers with sh, so Linux and macOS.
+- `tests/test_only_source.py::OnlySource`: the hook lines are run by a shell that Windows does not have. Runs on: Linux and macOS.
+- `packs/safety/test_lines_code.py::TwoSpellings`: makes a link to a folder, which needs rights on Windows. Runs on: Linux and macOS.
+- `packs/safety/test_served.py::Served.test_links_and_pipes_are_named`: Windows has no pipes in a folder, and links need rights. Runs on: Linux and macOS.
+- `packs/web-pages/test_phonewalk.py::Phonewalk`: needs a browser (playwright). Runs on: by hand, on a machine with `RULESTOP_BROWSER_MODULES` naming a folder that holds playwright; no workflow sets it.
+- `packs/web-pages/test_phonewalk_safety.py::NotChecked`: needs Node. Runs on: any system with Node.
+- `packs/web-pages/test_phonewalk_safety.py::Safety`: needs a browser (playwright). Runs on: by hand, on a machine with `RULESTOP_BROWSER_MODULES` naming a folder that holds playwright; no workflow sets it.
+- `packs/web-pages/test_scrollwalk.py::WayThrough`: needs Node. Runs on: any system with Node.
+- `packs/web-pages/test_scrollwalk.py::Scrollwalk`: needs a browser (playwright) and the programs of the scroll walk, which are not in yet. Runs on: by hand, once they are in, on a machine with `RULESTOP_BROWSER_MODULES` naming a folder that holds playwright.
+- `tests/test_attack_forms.py::Cage`: the cage needs Linux, root, unshare and setpriv. Runs on: Linux as root.
+- `tests/test_attack_forms.py::Mounting`: needs the mount program of Linux. Runs on: Linux.
+- `tests/test_attack_forms.py::Standing`: the kept figure is counted on Linux. Runs on: Linux.
+- `tests/test_attack_rest.py::Rest`: the lines are read as a Unix shell reads them, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_mend_open.py::GitHookLog`: checks Unix file modes, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_mend_small.py::Hangs`: the stand-in git is a shell script, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_oneanswer.py::One.test_the_office_asks_the_same`: needs node. Runs on: any machine with node installed.
+- `tests/test_oneanswer_mend2.py::Mend.test_a7_the_office_lists_the_same_rows`: needs node. Runs on: any machine with node installed.
+- `tests/test_connect_keys.py::NoPerson`: needs a Unix terminal and a way to start a program with its input closed. Runs on: Linux and macOS.
+- `tests/test_office_runner.py::OfficeRunner`: needs node. Runs on: any machine with node installed.
+- `tests/test_adapters.py::Failing.test_a_missing_interpreter_still_refuses`: the made-up PATH is Unix links. Runs on: Linux and macOS.
+- `tests/test_attack_a.py::Folder`: needs git, and the named programs are shell scripts, so it is skipped on Windows. Runs on: Linux and macOS with git.
+- `tests/test_attack_a.py::Folder.test_an_lfs_extension_of_the_folder`: needs git-lfs. Runs on: Linux and macOS with git-lfs installed.
+- `tests/test_attack_b.py::Attack`: the lines are run with `sh`, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_attack_lock.py::Uncommitted.test_a_file_watcher_is_not_run`: the named program is a shell script. Runs on: Linux and macOS.
+- `tests/test_attack_lock.py::Uncommitted.test_a_filter_is_not_run`: the named program is a shell script. Runs on: Linux and macOS.
+- `tests/test_audit_hooks.py::Audit`: the lines are run with `sh`, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_audit_packs.py::Packs`: needs git, and the named programs are shell scripts, so it is skipped on Windows. Runs on: Linux and macOS with git.
+- `tests/test_bites.py::Bites.test_a_read_only_file_and_folder`: Windows does not keep these file modes. Runs on: Linux and macOS.
+- `tests/test_bites.py::Bites.test_ended_from_outside_it_leaves_nothing`: Windows sends no such signal. Runs on: Linux and macOS.
+- `tests/test_bites.py::Bites.test_a_signal_handed_on_as_ignored_stays_ignored`: Windows sends no such signal. Runs on: Linux and macOS.
+- `tests/test_break_files.py::HardLinks`: the lines are read as a Unix shell reads them. Runs on: Linux and macOS.
+- `tests/test_break_files.py::HomeSpelledOut`: the lines are read as a Unix shell reads them. Runs on: Linux and macOS.
+- `tests/test_break_files.py::PatchFedIn`: the lines are read as a Unix shell reads them. Runs on: Linux and macOS.
+- `tests/test_break_sessions.py::Sessions.test_a_failed_write_does_not_forget_a_used_reason`: the failed write is made with `ulimit`, which Windows lacks. Runs on: Linux and macOS.
+- `tests/test_break_sessions.py::Sessions.test_a_fresh_reason_counts_when_the_clocks_go_back`: the time zone rule is a Unix one. Runs on: Linux and macOS.
+- `tests/test_company.py::Claims.test_a_person_at_a_terminal_frees_it`: needs a terminal made by the test (pty). Runs on: Linux and macOS.
+- `tests/test_company_faults.py::Dropped.test_a_freed_done_job_is_offered_again_from_every_file`: needs a terminal made by the test (pty). Runs on: Linux and macOS.
+- `tests/test_company_faults.py::Word.test_a_person_at_a_terminal_is_asked_and_may`: needs a terminal made by the test (pty). Runs on: Linux and macOS.
+- `tests/test_company_members.py::Members.test_a_person_at_a_terminal_is_asked_and_confirms`: needs a terminal made by the test (pty). Runs on: Linux and macOS.
+- `tests/test_company_team.py::Team.terminal`: needs a terminal made by the test (pty). Runs on: Linux and macOS.
+- `tests/test_company_teams.py::Team`: needs a terminal made by the test (pty). Runs on: Linux and macOS.
+- `tests/test_connect2.py::TheRecord.test_only_the_owner_reads_it`: Windows has no owner-only file mode. Runs on: Linux and macOS.
+- `tests/test_connect3.py::Fits.test_a_long_path_under_the_home_folder_is_written_short_and_still_whole`: `~` is for the Unix shells. Runs on: Linux and macOS.
+- `tests/test_core2.py::Names.test_capitals_do_not_get_past`: needs a disk that takes two cases for one name. Runs on: a disk that takes two cases for one name (macOS or Windows).
+- `tests/test_core3.py::Accents.test_both_forms`: only a Mac takes the two forms of an accent for one file. Runs on: macOS only (the tests workflow with macos-latest).
+- `tests/test_docs_pages3.py::Office`: needs node. Runs on: any machine with node installed.
+- `tests/test_docs_cleanup.py::Cleanup`: the pages' lines are for a Unix shell. Runs on: Linux and macOS.
+- `tests/test_docs_locked_mode.py::Before`: there is no lock on native Windows. Runs on: Linux and macOS.
+- `tests/test_docs_turn_off.py::TurnOff.test_its_lines_empty_the_memory_folder_after_forget`: the page's lines are for a Unix shell. Runs on: Linux and macOS.
+- `tests/test_docs_turn_off.py::TurnOff.test_its_numbered_steps_leave_no_entry_and_no_copy`: the page's lines are for a Unix shell. Runs on: Linux and macOS.
+- `tests/test_fix40.py::HalvedHookLine.test_a_windows_path_as_it_is_stored`: stands in for cygpath, which Windows really has. Runs on: Linux and macOS.
+- `tests/test_forget.py::Forget.test_one_line_deletes_this_projects_kept_text_and_nothing_else`: the Windows line is PowerShell's. Runs on: Linux and macOS.
+- `tests/test_git_settings.py::GitSettings`: needs git, and the named programs are shell scripts, so it is skipped on Windows. Runs on: Linux and macOS with git.
+- `tests/test_harm.py::FullDisk`: needs a disk image (hdiutil). Runs on: macOS only (the tests workflow with macos-latest).
+- `tests/test_harm.py::Kept.test_only_the_owner_can_read_a_copy`: Windows has no owner-only file mode (docs/limits.md). Runs on: Linux and macOS.
+- `tests/test_harm2.py::Keyboard`: needs a Unix terminal (pty, termios). Runs on: Linux and macOS.
+- `tests/test_harm2.py::OneFolderTwoCases.setUp`: needs a disk that takes two cases for one name. Runs on: a disk that takes two cases for one name (macOS or Windows).
+- `tests/test_harm2.py::SafeWriter.test_no_room_gives_one_plain_line_and_no_half_file`: needs resource limits, which Windows lacks. Runs on: Linux and macOS.
+- `tests/test_harm2.py::TwoFolders`: needs a disk image (hdiutil). Runs on: macOS only (the tests workflow with macos-latest).
+- `tests/test_harm3.py::ABigFolder.test_each_folder_is_read_once`: needs a disk that takes two cases for one name. Runs on: a disk that takes two cases for one name (macOS or Windows).
+- `tests/test_load_temp.py::OpenCodeFence`: needs Node. Runs on: any system with Node.
+- `tests/test_look.py::Address`: needs Node and a browser (playwright). Runs on: by hand, on a machine with `RULESTOP_BROWSER_MODULES` naming a folder that holds playwright; no workflow sets it.
+- `tests/test_look.py::Faults.test_what_it_cannot_decide_is_left_to_a_person`: needs the accessibility scanner (axe-core) beside the browser. Runs on: by hand, on a machine with `RULESTOP_BROWSER_MODULES` naming a folder that holds playwright; no workflow sets it; axe-core must be in it too.
+- `tests/test_look.py::Faults.test_what_the_accessibility_scan_finds`: needs the accessibility scanner (axe-core) beside the browser. Runs on: by hand, on a machine with `RULESTOP_BROWSER_MODULES` naming a folder that holds playwright; no workflow sets it; axe-core must be in it too.
+- `tests/test_look.py::Faults`: needs Node and a browser (playwright). Runs on: by hand, on a machine with `RULESTOP_BROWSER_MODULES` naming a folder that holds playwright; no workflow sets it.
+- `tests/test_look.py::Good`: needs Node and a browser (playwright). Runs on: by hand, on a machine with `RULESTOP_BROWSER_MODULES` naming a folder that holds playwright; no workflow sets it.
+- `tests/test_look.py::Missing.test_without_the_scanner_the_rest_is_looked_at_and_that_is_said`: needs the browser, and a file system that makes links. Runs on: by hand, on a machine with `RULESTOP_BROWSER_MODULES` naming a folder that holds playwright; no workflow sets it.
+- `tests/test_look.py::Missing`: needs Node. Runs on: any system with Node.
+- `tests/test_nopython.py::NoPython`: the stand-in is a shell script. Runs on: Linux and macOS.
+- `tests/test_nopython_reads.py::Reads`: the shell line is run by `sh`. Runs on: Linux and macOS.
+- `tests/test_note_program.py::NoteProgram.test_a_link_stays_refused`: a plain account cannot make these links on Windows. Runs on: Linux and macOS.
+- `tests/test_openclaw.py::Plugin`: needs Node. Runs on: any system with Node.
+- `tests/test_openclaw.py::Reply`: needs Node. Runs on: any system with Node.
+- `tests/test_openclaw.py::Stopped`: needs Node. Runs on: any system with Node.
+- `tests/test_opencode.py::Plugin`: needs Node. Runs on: any system with Node.
+- `tests/test_night_watch.py::Night.test_a_failed_proof_is_printed_and_told_once`: stops the watch with Ctrl+C or a kill as Linux and macOS send them, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_night_watch.py::Night.test_a_watch_killed_before_its_first_proof_ended_counts_as_running`: stops the watch with Ctrl+C or a kill as Linux and macOS send them, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_night_watch.py::Night.test_a_killed_watch_still_counts_as_running`: stops the watch with Ctrl+C or a kill as Linux and macOS send them, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_night_watch.py::Night.test_a_watch_whose_looks_throw_is_named_by_the_doctor`: stops the watch with Ctrl+C or a kill as Linux and macOS send them, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_night_watch.py::Night.test_the_running_watch_proves_itself_without_the_test_sentence`: stops the watch with Ctrl+C or a kill as Linux and macOS send them, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_night_watch.py::Night.test_ctrl_c_in_the_middle_of_a_look_ends_the_watch`: stops the watch with Ctrl+C as Linux and macOS send it, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_night_watch.py::Night.test_a_pack_that_raises_the_same_thing_itself_is_not_taken_for_ctrl_c`: stops the watch with Ctrl+C as Linux and macOS send it, so it is skipped on Windows. Runs on: Linux and macOS.
+- `tests/test_organize.py::Organize.test_a_link_is_not_written_through`: links need rights on Windows. Runs on: Linux and macOS.
+- `tests/test_organize.py::Organize.test_a_session_that_may_not_keep_the_record_is_told_before_anything_is_touched`: needs file modes: not on Windows, and not as root. Runs on: Linux and macOS under an ordinary account, as on the workflow's runners.
+- `tests/test_organize.py::Organize.test_fix3_links_are_refused_before_anything`: links need rights on Windows. Runs on: Linux and macOS.
+- `tests/test_organize.py::Organize.test_fix4_nothing_written_unless_all_can_be`: needs file modes: not on Windows, and not as root. Runs on: Linux and macOS under an ordinary account, as on the workflow's runners.
+- `tests/test_organize.py::Organize.test_fix4_undo_does_what_it_can_and_runs_again`: needs file modes: not on Windows, and not as root. Runs on: Linux and macOS under an ordinary account, as on the workflow's runners.
+- `tests/test_organize.py::Organize.test_the_line_to_run_keeps_a_dollar_in_the_name_and_the_config_folder`: needs file modes: not on Windows, and not as root. Runs on: Linux and macOS under an ordinary account, as on the workflow's runners.
+- `tests/test_organize_repairs.py::Rights`: needs file modes, which Windows does not have. Runs on: Linux and macOS.
+- `tests/test_pages2_b.py::OtherSessions.test_the_log_is_the_owners_alone`: Windows has no owner-only file mode. Runs on: Linux and macOS.
+- `tests/test_promises.py::Odd.test_tickets_is_a_link_leading_out`: needs links. Runs on: Linux and macOS.
+- `tests/test_promises.py::SlipsAtStart`: needs bash. Runs on: any system with bash.
+- `tests/test_provefix.py::Refused.test_start_finishes_and_says_the_one_thing_left`: needs a folder this user may not write in: root and Windows write anyway. Runs on: Linux and macOS under an ordinary account, as on the workflow's runners.
+- `tests/test_relay.py::One.test_a_closed_terminal_ends_the_lead`: signals of a closing terminal. Runs on: Linux and macOS.
+- `tests/test_relay.py::One.test_stop_ends_what_a_killed_relay_left_and_start_waits_for_that`: needs `ps` to name the program. Runs on: Linux and macOS.
+- `tests/test_scripts_lock.py::Said.test_a_name_that_is_not_set_is_said`: there is no lock on native Windows. Runs on: Linux and macOS.
+- `tests/test_seen_install_plugins.py::ClaudeCode`: the stand-ins are shell scripts. Runs on: Linux and macOS.
+- `tests/test_seen_install_plugins.py::Connected`: the stand-ins are shell scripts. Runs on: Linux and macOS.
+- `tests/test_seen_install_plugins.py::PluginLines`: the stand-ins are shell scripts. Runs on: Linux and macOS.
+- `tests/test_speed.py::HookLine.test_a_check_that_hangs_is_given_up_in_time_whatever_it_closed`: needs `fork`; no copy is made without it. Runs on: Linux and macOS.
+- `tests/test_speed.py::HookLine.test_an_ordinary_command_starts_python_once_from_the_line`: the stand-in is a shell script. Runs on: Linux and macOS.
+- `tests/test_speed.py::HookLine.test_where_neither_starts_or_the_check_dies_the_action_is_stopped`: the stand-in is a shell script. Runs on: Linux and macOS.
+- `tests/test_speed.py::HookLine.test_where_python3_cannot_start_python_still_checks`: the stand-in is a shell script. Runs on: Linux and macOS.
+- `tests/test_speed.py::OneInterpreter.test_the_check_is_not_a_second_python`: Windows has no fork: the check is a second program there. Runs on: Linux and macOS.
+- `tests/test_tool_news.py::Installed.test_reads_the_version_and_never_runs_a_program_of_the_project`: a shell script stands in for the tool. Runs on: Linux and macOS.
+- `tests/test_left_open.py::MadeUpWindows`: stands in for Windows; test_harm2 runs the two-packs case on Windows itself. Runs on: Linux and macOS.
+- `tests/test_whole_files.py::Plugin.test_every_python_file_added_since_the_join_has_its_mark`: it compares with an earlier commit, which a shallow copy or a download does not hold. Runs on: a clone with its history.
+- `tests/test_written.py::ADraftWrittenByAShellCommand.test_node_writing_a_file_it_names`: needs Node. Runs on: any system with Node.
+- `tests/test_written.py::ArchiveFirstWithAFolderMissing.test_the_safety_pages_command_works_from_the_project`: the page's command is for Mac and Linux. Runs on: Linux and macOS.
+- `tests/test_office_close.py::OfficeTestsEnd`: needs Node. Runs on: any system with Node.
+- `tests/test_docs_turn_off.py::TurnOff.test_its_lines_also_end_well_with_a_kept_folder_the_person_emptied`: the printed lines there are a POSIX shell's; skipped on Windows.
+- `tests/test_forget.py::Forget.test_a_line_printed_earlier_leaves_the_text_of_a_project_forgotten_later`: the printed lines there are a POSIX shell's; skipped on Windows.
+- `tests/test_forget.py::Forget.test_with_no_other_projects_text_the_line_leaves_no_kept_folder`: the printed lines there are a POSIX shell's; skipped on Windows.
+- `tests/test_bind_packs.py::Packs`: the printed lines there are a POSIX shell's; skipped on Windows.
+- `tests/test_bind.py::Bind`: the printed lines there are a POSIX shell's; skipped on Windows.
+- `tests/test_mend4.py::Moved`: the printed lines there are a POSIX shell's; skipped on Windows.
+- `tests/test_mend4.py::TwoRuns.test_the_first_runs_undo_line_leaves_the_second_run`: the printed lines there are a POSIX shell's; skipped on Windows.
+- `tests/test_turnoff3.py::Later`: the printed lines there are a POSIX shell's; skipped on Windows.
+- `tests/test_turnoff3.py::Page`: the printed lines there are a POSIX shell's; skipped on Windows.
+
+## Office
+
+- `attack3-files.test.mjs`, "a pipe in place of a key file is replaced by a new key": makes named pipes or links, which Windows does not allow in the same way; runs on Linux and macOS.
+- `attack3-files.test.mjs`, "a pipe in place of the key does not hang the search for a running office": makes named pipes or links, which Windows does not allow in the same way; runs on Linux and macOS.
+- `attack3-files.test.mjs`, "a pipe in place of this computer’s own record of the office counts as no record": makes named pipes or links, which Windows does not allow in the same way; runs on Linux and macOS.
+- `attack3-files.test.mjs`, "a pipe in place of the start lock or the start notes does not hold up opening": makes named pipes or links, which Windows does not allow in the same way; runs on Linux and macOS.
+- `attack3-files.test.mjs`, "a pipe in place of found.json is replaced": makes named pipes or links, which Windows does not allow in the same way; runs on Linux and macOS.
+- `attack3-files.test.mjs`, "found.json is for its owner only, and one that was open is closed even when nothing changed": makes named pipes or links, which Windows does not allow in the same way; runs on Linux and macOS.
+- `attack3-files.test.mjs`, "a pipe in place of the key does not hang the command that shows the phone's code": makes named pipes or links, which Windows does not allow in the same way; runs on Linux and macOS.
+- `attack3-page.test.mjs`, "an open tab keeps its key from whoever takes the port, and works again when the office is back": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `attack3-page.test.mjs`, "a welcome tab left open does not carry its key to whoever takes the port; with the office up the button goes there": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `cannot-read.test.mjs`, "a process query that hangs keeps its answer for 30 s and counts as missed": puts a stand-in for ps on the path, which Windows does not ask; runs on Linux and macOS.
+- `cloudroles.test.mjs`, "on a phone every plate stays inside the screen": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `attack3-search-card.test.mjs`, "a built-in word opens no card, a real card still opens": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `cloud-tops-browser.test.mjs`, "no cloud is cut off flat at the top or at a side": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `notes-mend2.test.mjs`, "an office that never answers /here: the button lives again and it is said": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `notes-mend2.test.mjs`, "the answer is lost but the note arrived: the page looks and says it was sent": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `notes-mend2.test.mjs`, "the answer and the list are both lost: it says it cannot tell, and Send again holds it once": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `notes-browser.test.mjs`, "at ${width}: hidden while off; a note, a card and its answer": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "the top bar keeps the office name and every control on the screen": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "Tab reaches the link on a person's card and stays in the card": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "a screen reader is told what waits, once, at ${size[0]} wide": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "a redraw of the side panel keeps the keyboard's place": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "each control of the office opened with the computer key is pressed by mouse, and none lies over another": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "For you, Alerts and both Devices boxes open under the top bar, and end on the screen": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "the Done today strip never writes over itself, and the floor starts under the bar": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "the floor's buttons and Devices lie on nothing and stay in the window, from 640x400 to 1440x900": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "the sentence in the top bar stays inside the bar and keeps room to be read": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "Enter on Devices puts the keyboard into the box, and closing gives it back": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "a new device's question is at most three Tabs away, and does not move the keyboard by itself": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "a new device's question does not take the keyboard from somebody typing": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "Enter or Space held on Take out arms it once and takes nothing out": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "two real presses take one device out, and the keyboard goes to the box, where a held key does nothing": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "a screen reader's click and the mouse still take a device out": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "a key held on Turn on switches once": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "a key held on a record's Take out takes that line only, and Tab goes on from its card": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `keyboard-browser.test.mjs`, "taking the logo away and deleting the place leave the keyboard with their box": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `search-browser.test.mjs`, every test (8 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `today-browser.test.mjs`, "what the agents did today is on the first screen at ${width} with ${cards} card(s)": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `tour-browser.test.mjs`, every test (5 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `address.test.mjs`, "in a browser: opened as localhost, a click made at once is not refused": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `closed-alerts-browser.test.mjs`, "alerts while the page is closed: on at the computer, allowed on the phone, one press takes it off": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `closed-alerts.test.mjs`, "a folder that cannot be read changes nothing": needs a folder that cannot be read, so it is skipped on Windows and as root; runs on Linux and macOS under an ordinary account.
+- `alerts-browser.test.mjs`, every test (4 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `allrecords-browser.test.mjs`, every test (5 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `two-mains-browser.test.mjs`, "a bell at ${width}: it counts the hello once, and not again after a reload": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `foryou-browser.test.mjs`, "for you at ${width}: the button, the list, a page and the way back, a film, a notice": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `attack2-broken.test.mjs`, "a pipe or an endless device where the office's own file is expected does not hang it": makes named pipes or links, which Windows does not allow in the same way; runs on Linux and macOS.
+- `attack2-broken.test.mjs`, "a link in .office that leads out of the project is not followed, nothing of it is copied, and it is said": makes named pipes or links, which Windows does not allow in the same way; runs on Linux and macOS.
+- `attack2-broken.test.mjs`, "a pipe among the tools' records does not hang the office": makes named pipes or links, which Windows does not allow in the same way; runs on Linux and macOS.
+- `attack2-pages.test.mjs`, "a card of the person's own named like an office card opens no office card from the search": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `attack2-pages.test.mjs`, "a weather reading kept in the project puts no markup in the sky box": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `audit-disk.test.mjs`, "a ${old.toString(8)} file written as ${asked.toString(8)} becomes ${got.toString(8)}": checks Unix file modes, which Windows does not keep; runs on Linux and macOS.
+- `audit-disk.test.mjs`, "a card narrowed by the person stays so through every edit, taken out and put back": checks Unix file modes, which Windows does not keep; runs on Linux and macOS.
+- `audit-disk.test.mjs`, "a link standing in the way is replaced, and what it leads to keeps its text and mode": checks Unix file modes, which Windows does not keep; runs on Linux and macOS.
+- `audit-disk.test.mjs`, "a rewritten card keeps the mode the person gave it": checks Unix file modes, which Windows does not keep; runs on Linux and macOS.
+- `audit-disk.test.mjs`, "settings narrowed by the person stay narrowed, and are still changed": checks Unix file modes, which Windows does not keep; runs on Linux and macOS.
+- `brand-browser.test.mjs`, "from the page at ${width}: name, logo, the prompt copied, and the logo taken away": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `brand-browser.test.mjs`, "letters, a logo, a very long name and a wide logo keep the bar whole at ${width}": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `brand-browser.test.mjs`, "no name: Office and no mark": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `brand-browser.test.mjs`, "no plate behind a logo: only a dark one is given a soft light edge, never a box": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `brand-browser.test.mjs`, "the welcome offers it once the office stands, and it can be skipped": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `browser.test.mjs`, every test (7 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `cities-floor.test.mjs`, "the page itself adds the floor, and it arrives from above": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `cities-shoot.test.mjs`, "a company opens in a page with its sky and its name": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `cities-shoot.test.mjs`, "in every picture no line of text is cut through and no bubble covers a room label or a person": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `clear-layout-browser.test.mjs`, every test (3 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `floor-badge-browser.test.mjs`, every test (2 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `counts-browser.test.mjs`, every test (2 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `plates-small-browser.test.mjs`, every test (2 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `fill-browser.test.mjs`, every test (3 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `fill-cards-browser.test.mjs`, every test (3 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `first-look-browser.test.mjs`, every test (8 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `first-start-large-browser.test.mjs`, "the first start of the ${c.who} with ${c.agents} agents, at ${width}": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `first-start-small-browser.test.mjs`, every test (2 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `gaps-records.test.mjs`, "at ${width} a figure says in words how it moved since the one before": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `gaps-records.test.mjs`, "at ${width} with ${n} cards, Needs you stands before them on the first screen": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `glass-browser.test.mjs`, every test (4 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "on the computer's own address nothing is kept, no button is shown and the worker answers no request": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "another program answering on the same address is never covered": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "in a browser tab nothing is kept until "Keep a copy on this phone" is pressed; what an earlier version kept goes": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "what is kept holds no key; the office gone, it opens as a copy with a way to look again; back, it goes on": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "opens as a copy when in the office's place there is: ${kind}": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "without the key the copy does not open: the page asks for the address with the key and shows nobody": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "a key taken back wipes the copy": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "reading withdrawn wipes the copy, and an office that answers is not called "No connection"": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "an office that answers ${code} is called "not right", not "No connection"": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "a link with a wrong key wipes nothing": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "a copy from another day says the day": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "one press wipes everything, the copies and the stored key, and it stays wiped": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "a tab beside the app says "Wipe" while the app's copy is there, and one press wipes it for both": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "on a home screen the key is still there when the app is opened without it in the address": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "in a phone browser a button puts the key back in the address for the home screen": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "as a home screen app the page is measured anew once it is drawn; a tab is left as it is": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-browser.test.mjs`, "as a home screen app, upright, the top edge is left to the iPhone and the bars stand below the clock; a tab is unchanged": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kinds-browser.test.mjs`, "a business types nothing to give its office the name of its folder": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `lifts-browser.test.mjs`, every test (6 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `lifts-refresh-browser.test.mjs`, every test (4 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `lifts-scroll.test.mjs`, every test (4 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `lifts-sky.test.mjs`, "less motion: the rain stands still": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `lifts-sky.test.mjs`, "rain outside and inside, and a change reaches the open windows": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `limits-set.test.mjs`, "no records and no "limits": the page state of f4b86b3, apart from the new list": compares with commit f4b86b3, which this repository's history does not hold; runs only in a copy that has that commit.
+- `many.test.mjs`, "an agent file, the agent folder or .rulestop as a link out of the project is still read, and said in one line": making a folder link needs extra rights on Windows; runs on Linux and macOS.
+- `many.test.mjs`, "no link, or a link that stays inside the project: nothing is said": making a folder link needs extra rights on Windows; runs on Linux and macOS.
+- `marks-browser.test.mjs`, "the whole floor at ${size.join('x')}: marks only, nobody hidden, the space used; words after a room button": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `mouth.test.mjs`, "still and straight while the lead's plane is under way${still ? ', the same with less motion' : ''}": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `mouth.test.mjs`, "one straight mouth on the page, whatever happens (${width})": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `movements.test.mjs`, "a floor is added: one floor sound, not the lift on top of it, ${width} wide": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `movements.test.mjs`, "a floor is taken away, later built again: each heard once, ${width} wide": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `movements.test.mjs`, "an elevator that is called and sets off in one moment: the ping, then the ride, then the arrival": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `movements.test.mjs`, "an office becomes a building: one building sound, ${width} wide": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `movements.test.mjs`, "the lift inside: held, it starts, rides and arrives once, ${width} wide": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `movements.test.mjs`, "the lift outside: called, rides until it lands, arrival, ${width} wide": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `movements.test.mjs`, "the seventh floor: one skyscraper sound, ${width} wide": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `movements.test.mjs`, "with less motion the lift does not ride and is not heard; a new floor is simply there, and heard": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `movements.test.mjs`, "with sound off no movement is heard": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `nash.test.mjs`, "painted: the pool warms the wood round his rug and leaves the rug alone, ${when}": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `nash.test.mjs`, "the rug is painted blue while the lead works and while he is quiet (${colorScheme})": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `notice-worker-browser.test.mjs`, "an iPhone browser tab: no button, and the page says the office is not on its home screen": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `notice-worker-browser.test.mjs`, "no secure address: no button, and the page says why": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `notice-worker-browser.test.mjs`, "on a phone: no worker before "Notify me", then a notice arrives through it with no words from the files": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `notice-worker-browser.test.mjs`, "the page says what arrives and what does not": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `onboarding.test.mjs`, "keyboard alone, with less motion: from the first word to the open office": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `one-kind.test.mjs`, "the floor plans name at least 60 offices by their work before any name takes a number": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `ours-browser.test.mjs`, "the card says why nothing was written, and the other tab says it is done": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `owner-browser.test.mjs`, "the owner chooses at ${width}, sees the figure at once, and can come back to it": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `ours.test.mjs`, "a link in place of the folder or of a file is refused": making a folder link needs extra rights on Windows; runs on Linux and macOS.
+- `pages-commands.test.mjs`, "each command on an office page works as written": making a folder link needs extra rights on Windows; runs on Linux and macOS.
+- `panel-phone-browser.test.mjs`, "at 390 nothing in the side panel is wider than the screen, and a long heading leaves the title whole": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `papers.test.mjs`, "the top paper opens what it stands for, and is then gone, also after a reload": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `papers.test.mjs`, "at 390 a paper can be opened from its desk’s card, by a target of 24 by 24 that nothing covers": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `parts-browser.test.mjs`, every test (5 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `phone-faults-browser.test.mjs`, "a tap on a room's own mark moves in on that room and names it": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `phone-faults-browser.test.mjs`, "a tap on the centre Needs you mark opens what waits": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `phone-faults-browser.test.mjs`, "at ${width}x${height} no open card on the floor covers a bottom tab": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `phone-faults-browser.test.mjs`, "the welcome's drop-down lists are at least 24 px tall in Safari's engine": needs Playwright's WebKit, Safari's engine, so it is skipped where that is not installed (the office then has NOT been checked in Safari); runs with OFFICE_PLAYWRIGHT set on a computer that has it.
+- `phone-faults-browser.test.mjs`, "the welcome's drop-down lists are at least 24 px tall in chromium, without the min-height and padding Safari ignores": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `phone-faults-browser.test.mjs`, "nothing shows through the bottom bar or above the name bar (chromium)": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `phone-faults-browser.test.mjs`, "nothing shows through the bottom bar or above the name bar (webkit)": needs Playwright's WebKit, Safari's engine, so it is skipped where that is not installed (the office then has NOT been checked in Safari); runs with OFFICE_PLAYWRIGHT set on a computer that has it.
+- `phone.test.mjs`, "in a browser, through a stand-in for tailscale serve: the page opens and a click changes the office": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `planes-browser.test.mjs`, every test (2 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `plans-browser.test.mjs`, "the plans page draws the counts asked for, and names lie on no other name": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `devices-mend-browser.test.mjs`, every test (5 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `devices-browser.test.mjs`, "at ${wide}: a code, a yes at the computer, the device in, then taken out while its page is open": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `private-browser.test.mjs`, "through the private address: the welcome and the page work, and nothing the phone does is refused": needs a browser and a private network address; runs with OFFICE_PLAYWRIGHT set on a computer that has such an address.
+- `private.test.mjs`, "a private address set before the first yes: nothing listens, it is said why, and the welcome page's yes turns it on": listens on a private network address; runs on a computer that has one.
+- `private.test.mjs`, "a setting that came with the project: the skill says it is not in use and why, before the yes and after it": listens on a private network address; runs on a computer that has one.
+- `private.test.mjs`, "a settings file that is not one: the office opens on this computer only": listens on a private network address; runs on a computer that has one.
+- `private.test.mjs`, "choosing and adding a record work over its plain http, and only from the page's own address": listens on a private network address; runs on a computer that has one.
+- `private.test.mjs`, "it is a phone whatever its headers say: no closing, no sky, no session's door, no proof": listens on a private network address; runs on a computer that has one.
+- `private.test.mjs`, "opened by the agent's skill, it says the phone's address, or that it is not listening there; and close closes both": listens on a private network address; runs on a computer that has one.
+- `private.test.mjs`, "the Funnel mark is refused there too": listens on a private network address; runs on a computer that has one.
+- `private.test.mjs`, "the setting from the command line, and the phone's address when the office starts: never the computer's key": listens on a private network address; runs on a computer that has one.
+- `private.test.mjs`, "turned off, it is refused at once; closing the office closes both": listens on a private network address; runs on a computer that has one.
+- `private.test.mjs`, "two offices at once on the one address: each answers only its own key": listens on a private network address; runs on a computer that has one.
+- `private.test.mjs`, "what comes in there is read with the office key, and only under that address and port": listens on a private network address; runs on a computer that has one.
+- `private.test.mjs`, "with no setting, or rubbish in it, the office listens on this computer only": listens on a private network address; runs on a computer that has one.
+- `records-add.test.mjs`, "on the card: one line and Enter, change, take out, undo; text stays text": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `records-browser.test.mjs`, every test (5 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `records-welcome.test.mjs`, "a made-up ${who.who} sets up, gets the cards asked for and adds one thing": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `records-welcome.test.mjs`, "somebody already set up opens the two questions from the dashboard": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `records.test.mjs`, "a records folder that is a link is neither read nor written": making a folder link needs extra rights on Windows; runs on Linux and macOS.
+- `refusal-page.test.mjs`, "in a browser: the link on a refusal opens the office again": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `release.test.mjs`, "with nobody listening the words stay in the box and no button is offered that does nothing": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `reload-browser.test.mjs`, "the page is told which office it came from, and loads again when that changes, but not over typing or an open card": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `ringagain-browser.test.mjs`, every test (4 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `screens-browser.test.mjs`, every test (2 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `setups.test.mjs`, "${name}: drawn at 1440 and 390": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `signs-browser.test.mjs`, every test (5 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `sizes-browser.test.mjs`, "a card opened on a short or sideways phone stands whole on the screen, and a room button moves the view": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `sizes-browser.test.mjs`, "every phone size fits, Apple's sizes in chromium": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `sizes-browser.test.mjs`, "every phone size fits, chromium": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `sizes-browser.test.mjs`, "every phone size fits, webkit": needs Playwright's WebKit, Safari's engine, so it is skipped where that is not installed (the office then has NOT been checked in Safari); runs with OFFICE_PLAYWRIGHT set on a computer that has it.
+- `sizes-browser.test.mjs`, "two fingers zoom the phone floor, so that 40 agents can be read": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `sky-browser.test.mjs`, every test (12 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `sky-city.test.mjs`, "in a browser: type Houston, press Return, press the city: its sun, moon and stars, and nothing leaves": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `sky-fade-browser.test.mjs`, every test (9 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `sky-hours.test.mjs`, "each hour of a day, on the ${name}: every word on every panel keeps 4.5 to 1": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `sky-hours.test.mjs`, "with nothing typed the page has its sky, glass and light, and nobody is asked": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `sky-preview.test.mjs`, every test (5 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `sound-floor.test.mjs`, "with sound off nothing plays, and turning it on later does not play the old floor": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `sound-floor.test.mjs`, "with sound on a new floor plays once: not again for the same floor, and not on loading the page": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `test_attack.test.mjs`, "the copy kept of a broken file of mode ${old.toString(8)} is no more open than it": checks Unix file modes, which Windows does not keep; runs on Linux and macOS.
+- `touch-browser.test.mjs`, every test (3 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `towers-browser.test.mjs`, every test (9 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `towers-four.test.mjs`, "in the page: no building’s label lies over another building": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `towers-four.test.mjs`, "in the page: the label over a building and the inside panels are the same glass and follow the Solid switch": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `towers-ride.test.mjs`, every test (10 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `kept-reads.test.mjs`, "a Codex file that cannot be read stays "can't tell", and is read once it can be": needs file rights that hold: root passes over them, and Windows has none of this kind; runs on Linux and macOS as anyone but root.
+- `kept-reads.test.mjs`, "a helper's old record that could not be read is read once it can be": needs file rights that hold: root passes over them, and Windows has none of this kind; runs on Linux and macOS as anyone but root.
+- `kept-reads.test.mjs`, "other branches' lines that git cannot read are never "none"": needs file rights that hold: root passes over them, and Windows has none of this kind; runs on Linux and macOS as anyone but root.
+- `unread.test.mjs`, "a pipe where today's rules log goes does not hang the office": makes named pipes or links, which Windows does not allow in the same way; runs on Linux and macOS.
+- `use-clicks.test.mjs`, every test (5 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `use-phone-lift.test.mjs`, "turning a phone with the building open keeps the floor, standing whole at the top": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `use-phone-panels.test.mjs`, "a finger drawn down from the head of a sheet shuts it, and one that scrolls it does not": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `walk-browser.test.mjs`, every test (2 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `welcome-look-browser.test.mjs`, every test (5 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `welcome-phone-browser.test.mjs`, "the welcome can be read at ${width}x${height}, step by step": needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `work-browser.test.mjs`, every test (3 written): needs a browser, so it is skipped while OFFICE_PLAYWRIGHT is unset; runs with OFFICE_PLAYWRIGHT naming a Playwright.
+- `work-readers.test.mjs`, "nothing outside the project is opened: links that lead out, folders and huge files are said and left": skipped only where a link cannot be made; runs on Linux and macOS.
+- `week.test.mjs`, "on, the two figures are shown, nothing is written into the project, off takes it all back": runs the status line command in sh, which Windows does not have; runs on Linux and macOS.
+- `week.test.mjs`, "a link that comes with a project cannot bring its code into the person’s status line": runs the status line command in sh, which Windows does not have; runs on Linux and macOS.
+- `week.test.mjs`, "an off that says nothing was changed has changed nothing": runs the status line command in sh, which Windows does not have; runs on Linux and macOS.
+- `week.test.mjs`, "an off that says nothing was changed has changed nothing": skipped where a folder cannot be locked against removal (it takes chattr and the right to use it); runs on Linux where that works.
+- `week.test.mjs`, "files brought into .office run nothing, and off works after the project is gone": runs the status line command in sh, which Windows does not have; runs on Linux and macOS.
+- `week.test.mjs`, "no figure that was not read is shown as 0": runs the status line command in sh, which Windows does not have; runs on Linux and macOS.
+- `week.test.mjs`, "an on that cannot write the settings says the script was written and the settings were not": runs the status line command in sh, which Windows does not have; runs on Linux and macOS.
+- `week.test.mjs`, "an on that cannot write the settings says the script was written and the settings were not": skipped where a folder cannot be locked against removal (it takes chattr and the right to use it); runs on Linux where that works.
+- `week.test.mjs`, "an on that fails at its first step says nothing was changed": runs the status line command in sh, which Windows does not have; runs on Linux and macOS.
+- `week.test.mjs`, "an on that fails at its first step says nothing was changed": skipped where a folder cannot be locked against removal (it takes chattr and the right to use it); runs on Linux where that works.
+- `week.test.mjs`, "a lower figure with an earlier reset is taken when it is newer, and an idle session cannot take it back": runs the status line command in sh, which Windows does not have; runs on Linux and macOS.
+- `week.test.mjs`, "the same figure sent again does not become just now": runs the status line command in sh, which Windows does not have; runs on Linux and macOS.
+- `week.test.mjs`, "a link that leads nowhere is left as a link": runs the status line command in sh, which Windows does not have; runs on Linux and macOS.
+- `week.test.mjs`, "off leaves what the person added to the status line since": runs the status line command in sh, which Windows does not have; runs on Linux and macOS.
+- `week.test.mjs`, "a read-only settings file is said, and not written": runs the status line command in sh, which Windows does not have; runs on Linux and macOS.
+- `week.test.mjs`, "a change another program made while the script was written is kept": runs the status line command in sh, which Windows does not have; runs on Linux and macOS.
+- `week.test.mjs`, "the temporary file has the mode of its target from the start, and goes when the write fails": checks Unix file modes, which Windows does not keep; runs on Linux and macOS.

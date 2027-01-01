@@ -1,0 +1,17 @@
+{
+  "source": "https://developers.openai.com/codex/hooks",
+  "input": {
+    "session_id": "s1",
+    "transcript_path": null,
+    "cwd": "/project",
+    "hook_event_name": "PreToolUse",
+    "model": "model",
+    "turn_id": "t1",
+    "permission_mode": "default",
+    "tool_use_id": "c1",
+    "tool_name": "mcp__mail__send_message",
+    "tool_input": {
+      "body": "text"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{"title": "Outreach: looks at each message before a send tool sends it. It sends nothing itself.",
+ "checks": ["opt-out", "placeholder", "twice", "day-limit", "second-pass", "second-reader"],
+ "settings": {"mode": "warn", "per_day": 20, "second_pass": false, "second_reader": false, "own_addresses": [], "send_tools": "^mcp__.*(send|reply|forward)",
+              "opt_out_words": ["unsubscribe", "opt out", "opt-out", "reply stop", "text stop", "send stop", "stop to opt", "tell me to stop", "tell us to stop", "want me to stop", "like me to stop", "for me to stop", "not hear from me"]}}

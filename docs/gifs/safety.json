@@ -1,0 +1,6 @@
+{
+ "made by": "docs/gifs/make.py",
+ "note": "real plugin output; long paths cut to made-up ones",
+ "command": "git push --force origin main",
+ "refusal": "Push stopped: safety/force-push: a force push can erase commits on the remote. It stays refused. A logged reason does not open it. What to do: Pull or rebase and push without force. If history really has to be replaced, the person does it. (Refused by pack safety, check force-push.) Then tell the person in your final reply, in one or two plain sentences without quoting this, what you were not allowed to do, why, and what happens instead or what they can do (once for repeats, half a sentence if you put it right at once)."
+}

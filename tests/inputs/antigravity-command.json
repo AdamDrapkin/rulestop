@@ -1,0 +1,23 @@
+{
+  "source": "https://antigravity.google/docs/hooks/",
+  "input": {
+    "toolCall": {
+      "id": "toolu_01",
+      "name": "run_command",
+      "args": {
+        "CommandLine": "npm test",
+        "WaitMsBeforeAsync": 5000
+      }
+    },
+    "stepIdx": 19,
+    "hookEventName": "PreToolUse",
+    "cwd": "/project",
+    "conversationId": "c1",
+    "workspacePaths": [
+      "/project"
+    ],
+    "transcriptPath": "~/.gemini/antigravity/brain/c1/.system_generated/logs/transcript.jsonl",
+    "artifactDirectoryPath": "~/.gemini/antigravity/brain/c1",
+    "modelName": "model"
+  }
+}

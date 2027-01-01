@@ -1,0 +1,17 @@
+{
+  "id": "rulestop",
+  "name": "Rulestop",
+  "description": "Asks Rulestop's checks before an action and before a reply ends.",
+  "activation": { "onStartup": true },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "python": { "type": "string" },
+      "script": { "type": "string" },
+      "projects": { "type": "array", "items": { "type": "string" } },
+      "layout": { "type": "array" },
+      "made": { "type": "array", "items": { "type": "string" } }
+    }
+  }
+}

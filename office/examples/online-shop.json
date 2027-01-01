@@ -1,0 +1,11 @@
+{
+  "rooms": [
+    {"name": "Management", "words": ["coordinat", "manag"]},
+    {"name": "Products", "words": ["product", "listing", "catalog", "photo"]},
+    {"name": "Orders", "words": ["order", "shipping", "stock", "inventory", "return"]},
+    {"name": "Support", "words": ["customer", "support", "reply", "complaint"]},
+    {"name": "Marketing", "words": ["market", "campaign", "advert", "social", "email", "newsletter"]},
+    {"name": "Money", "words": ["invoic", "payment", "bookkeep", "budget", "pric"]},
+    {"name": "Back room"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source": "https://cursor.com/docs/hooks.md (the shape of Write's tool_input is not in the docs; file_path and content are assumed)",
+  "input": {
+    "conversation_id": "c1",
+    "generation_id": "g1",
+    "model": "model",
+    "cursor_version": "1.7.2",
+    "workspace_roots": [
+      "/project"
+    ],
+    "user_email": null,
+    "transcript_path": null,
+    "hook_event_name": "preToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/project/notes.txt",
+      "content": "hello"
+    },
+    "tool_use_id": "abc123",
+    "cwd": "/project"
+  }
+}

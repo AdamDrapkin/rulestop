@@ -1,0 +1,14 @@
+{
+  "source": "https://developers.openai.com/codex/hooks",
+  "input": {
+    "session_id": "s1",
+    "transcript_path": null,
+    "cwd": "/project",
+    "hook_event_name": "Stop",
+    "model": "model",
+    "turn_id": "t1",
+    "permission_mode": "default",
+    "stop_hook_active": false,
+    "last_assistant_message": "Done."
+  }
+}

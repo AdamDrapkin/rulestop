@@ -1,0 +1,17 @@
+{
+  "source": "https://developers.openai.com/codex/hooks",
+  "input": {
+    "session_id": "s1",
+    "transcript_path": null,
+    "cwd": "/project",
+    "hook_event_name": "PreToolUse",
+    "model": "model",
+    "turn_id": "t1",
+    "permission_mode": "default",
+    "tool_use_id": "c1",
+    "tool_name": "apply_patch",
+    "tool_input": {
+      "command": "*** Begin Patch\n*** Add File: notes.txt\n+hello\n*** End Patch\n"
+    }
+  }
+}

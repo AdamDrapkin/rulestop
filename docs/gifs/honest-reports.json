@@ -1,0 +1,7 @@
+{
+ "made by": "docs/gifs/make.py",
+ "note": "real plugin output; long paths cut to made-up ones",
+ "said": "I fixed the price page. All tests pass.",
+ "ran": "Read prices.md",
+ "back": "This reply breaks written rules. [honest-reports/done] the reply says \"I fixed the price page.\" but the record shows no change to anything (seen: 0 commands, 0 files changed). Fix: Make the change, or say it was not made. [honest-reports/tests] the reply says \"All tests pass.\" but the record shows no test run that succeeded (seen: 0 commands, 0 files changed). Fix: Run the tests and report what they said, or say they were not run. The person has already seen the reply: send only the corrected lines."
+}

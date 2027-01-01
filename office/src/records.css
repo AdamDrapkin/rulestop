@@ -1,0 +1,79 @@
+/* Dashboard, over the whole office (the office's own look: rounded glass, large figures, one tap back) */
+html.rec-open body>:not(#rec):not(#floor):not(#lifesky):not(script){visibility:hidden}
+html.rec-open #floor{opacity:.25}
+#rec button:active{scale:.97}#rec button{transition:scale .12s,background-color .12s}
+#rec{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;gap:8px;padding:16px;color:#fff;--amber:#FFD27A;background:rgb(var(--gd)/.55);-webkit-backdrop-filter:var(--gf);backdrop-filter:var(--gf)}
+#rec[hidden]{display:none}
+.rec-head{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.rec-head h2{font-size:40px;line-height:46px;font-weight:250;outline:none}
+.rec-top{display:flex;flex-wrap:wrap;gap:8px}
+#rec button,#rec input,#rec select{min-height:44px;border-radius:12px;border:1px solid rgb(255 255 255/.28);padding:0 14px;font:500 15px/20px Archivo,system-ui,sans-serif;color:inherit;background:rgb(255 255 255/.08)}
+#rec input,#rec select{width:100%;background:rgb(0 0 0/.28)}#rec input{cursor:text}#rec input[type=date]{color-scheme:dark}#rec option{color:#1E1B16;background:#FFFDF8}
+#rec button.rec-go{background:#FFD27A;border-color:#FFD27A;color:#1E1B16;font-weight:700}
+/* what just happened: always the same place under the cards, so nothing moves and nothing is covered */
+.rec-foot{flex:none;display:flex;align-items:center;gap:12px;height:44px}.rec-note{font-size:15px;line-height:20px;min-width:0}#rec [hidden]{display:none}
+.rec-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:16px}
+.rec-grid:not(:empty)+.work-grid{margin-top:12px}
+.rec-grid,.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px;align-items:stretch}
+:is(.rec-card,.work-card){min-width:0;display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-radius:24px;border:1px solid rgb(255 255 255/.16);background:linear-gradient(180deg,rgb(255 255 255/.10),rgb(255 255 255/0) 120px),rgb(var(--gd)/.4);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 16px 36px rgb(0 0 0/.28);overflow-wrap:anywhere}
+:is(.rec-card,.work-card) h3{font-size:15px;line-height:20px;font-weight:600;text-wrap:balance}
+.rec-title{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+.rec-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.rec-big .rec-of{font-size:15px}
+.rec-fig{font-size:52px;line-height:58px;font-weight:250;font-variant-numeric:tabular-nums}
+.rec-of,:is(.rec-card,.work-card) small,.rec-empty{color:var(--sec);font-size:13px;line-height:18px}:is(.rec-card,.work-card) small{display:block}
+.rec-start{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding:16px 20px;border-radius:24px;border:1px solid #FFD27A;background:rgb(var(--gd)/.55);font-size:17px;line-height:24px;text-wrap:pretty}
+:is(.rec-card,.work-card) h4{margin:4px 0 -4px;font-size:13px;line-height:18px;font-weight:700;color:var(--sec)}:is(.rec-card,.work-card) h4.rec-h-late{color:var(--amber)}
+.rec-next{border-color:#FFD27A}.rec-next .rec-empty{color:#FFD27A;font-size:15px;line-height:22px}#rec .rec-next .rec-add input{border:1px solid #FFD27A}
+.rec-full{grid-column:1/-1;width:100%;max-width:760px;justify-self:center}
+.rec-end{margin-top:auto;display:flex;flex-direction:column;align-items:stretch;gap:4px}.rec-end>button{align-self:flex-start}
+.rec-wrong{color:var(--amber);font-size:13px;line-height:18px}
+:is(.rec-card,.work-card) ul{list-style:none}
+:is(.rec-card,.work-card) .rec-now li{border-top:0}#rec .rec-now .rec-row{padding:0 6px;margin:0 -6px}
+:is(.rec-card,.work-card) li{display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid var(--hair)}
+#rec .rec-row{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 6px;border:0;border-radius:10px;background:none;text-align:left;font-weight:400}
+#rec button.rec-row:hover,#rec .rec-row[aria-expanded=true]{background:rgb(255 255 255/.08)}
+.rec-text{flex:1 1 0;min-width:0;text-wrap:pretty}.rec-side{flex:none;font-size:13px;color:var(--sec);font-variant-numeric:tabular-nums}
+.rec-done .rec-text{text-decoration:line-through;color:var(--sec)}.rec-late .rec-side{color:var(--amber);font-weight:700}
+#rec .rec-box{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none}.rec-box i{width:22px;height:22px;border-radius:7px;border:1.5px solid rgb(255 255 255/.6);display:grid;place-items:center;font-style:normal;font-size:15px}
+.rec-done .rec-box i{background:#FFD27A;border-color:#FFD27A;color:#1E1B16}
+:is(.rec-card,.work-card) li>.rec-do{flex:0 0 100%;padding:4px 0 8px}
+:is(.rec-card,.work-card) label{font-size:13px;color:var(--sec)}
+.rec-setup{display:flex;flex-direction:column;gap:8px}
+.rec-add,.rec-edit{display:flex;flex-wrap:wrap;gap:8px;width:100%}.rec-add{padding-top:4px}.rec-edit{padding:8px 0}
+#rec .rec-add input,#rec .rec-edit input{width:auto;flex:1 1 110px;min-width:0}#rec .rec-add input[type=date],#rec .rec-edit input[type=date]{flex:0 0 150px}
+#rec .rec-add input{background:rgb(0 0 0/.18);border-style:dashed}#rec .rec-add input::placeholder{color:var(--sec)}
+.rec-add:not(.has) button{display:none}
+.rec-do{display:flex;flex-wrap:wrap;gap:8px}
+#rec button.rec-quiet{background:none;border-color:transparent;color:var(--sec);font-weight:500;padding:0 12px}#rec button.rec-quiet:hover{background:rgb(255 255 255/.08)}
+.rec-setup{width:100%;max-width:560px;margin:0 auto 12px;gap:12px}.rec-setup>form{margin:0}
+.rec-yours{display:flex;flex-direction:column;gap:12px}.rec-yours:empty{display:none}.rec-yours :is(.rec-card,.work-card) li>.rec-do{flex:0 0 auto;padding:0}.rec-yours li{justify-content:space-between;gap:8px;padding:4px 0}.rec-yours .rec-text{flex:1 1 140px}
+#rec .rec-tick{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;color:inherit}#rec .rec-tick input{width:22px;min-height:22px}
+/* the list of parts at the side; on a narrow screen it is one row that scrolls sideways */
+.rec-main{flex:1;min-height:0;display:flex;gap:12px}
+.rec-nav{flex:none;width:184px;align-self:flex-start;max-height:100%;overflow:auto;padding:8px;border-radius:24px}
+.rec-nav ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+#rec .rec-nav button{width:100%;min-width:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-color:transparent;background:none;white-space:nowrap}
+#rec .rec-nav button:hover{background:rgb(255 255 255/.12)}#rec .rec-nav button[aria-current]{background:#F4F1EA;color:var(--ink);font-weight:700}
+.rec-n{font-size:13px;font-variant-numeric:tabular-nums}
+/* the chosen one turns light at once: a background that fades in would leave dark words on dark for a moment */
+#rec .rec-nav button,#rec .rec-range button{transition:scale .12s}
+.rec-main>.rec-body{min-width:0}.rec-body:focus-visible{outline-offset:-2px;border-radius:12px}
+.rec-sub{margin:0 0 8px;font-size:17px;line-height:24px;font-weight:600}.rec-grid+.rec-sub,.work-grid+.rec-sub{margin-top:16px}
+.rec-part{width:100%;max-width:860px}
+#rec .rec-range button[aria-pressed=true]{background:#F4F1EA;color:var(--ink);font-weight:700}
+.rec-found{display:flex;flex-direction:column;gap:8px}#rec #rec-q::placeholder{color:var(--sec)}
+@media (max-width:700px){.rec-main{flex-direction:column;gap:8px}.rec-nav{width:auto;align-self:stretch;max-height:none;padding:4px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;border-radius:18px}.rec-nav ul{flex-direction:row;width:max-content}#rec .rec-nav button{width:auto}}
+@media (max-width:600px){#rec{padding:8px}.rec-head h2{font-size:28px;line-height:34px}}
+@media (prefers-reduced-motion:reduce){#rec,#rec *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* a light sky: pale cards and dark words, as on the panels */
+html[data-sky=light] #rec{--amber:#5C3800;background:rgb(var(--g)/.4)}
+html[data-sky=light] :is(.rec-card,.work-card,.rec-start){background:rgb(255 255 255/.3);border-color:rgb(255 255 255/.85)}
+html[data-sky=light] .rec-start,html[data-sky=light] .rec-next{border-color:#5C3800}
+html[data-sky=light] .rec-next .rec-empty{color:#5C3800}
+html[data-sky=light] #rec :is(input,select){background:rgb(255 255 255/.5);color-scheme:light}
+html[data-sky=light] #rec .rec-next .rec-add input{border-color:#5C3800}
+html[data-sky=light] .rec-box i{border-color:#3A4060}
+html[data-glass=solid] #rec{background:rgb(var(--gs));-webkit-backdrop-filter:none;backdrop-filter:none}
+/* today in a few lines, above the other cards: one line each, cut where it does not fit */
+.rec-today{margin:12px 0;gap:4px!important;padding:14px 20px!important}
+.rec-today li{padding:3px 0;white-space:nowrap;overflow:hidden}.rec-today .rec-text{overflow:hidden;text-overflow:ellipsis}

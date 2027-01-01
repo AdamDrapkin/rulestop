@@ -1,0 +1,22 @@
+/* The side panel and the strip under the floor. */
+/* a long name or a word with no break wraps inside its row; a long figure goes under its heading */
+#slab .row b{flex:none;max-width:45%;white-space:normal;overflow-wrap:anywhere}
+#slab .row .job{min-width:0;overflow-wrap:anywhere}
+#slab .head{flex-wrap:wrap;column-gap:12px}
+#slab .head .big{margin-left:auto}
+.pk-kinds{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:4px 0 8px}
+.pk-spend{list-style:none;display:flex;flex-direction:column;padding:6px 0;overflow-wrap:anywhere}
+.pk-task{display:block;width:100%;text-align:left;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#strip .pk-next p.meta,#strip .pk-fin p.meta{line-height:16px}
+#strip .pk-next .latest,#strip .pk-fin .latest{margin-top:2px}
+#slab .paper .foot{gap:12px}
+@media (max-width:600px),(max-height:500px) and (max-width:1199px) and (pointer:coarse),(pointer:coarse) and (max-width:850px),(pointer:coarse) and (max-width:999px) and (orientation:landscape),(pointer:coarse) and (max-width:1100px) and (min-aspect-ratio:4/5) and (max-aspect-ratio:5/4),(pointer:coarse) and (max-width:1100px) and (max-height:599px){.pk-wide{display:none}.pk-task{min-height:44px;white-space:normal}}
+@media (prefers-reduced-motion:reduce){#slab *,#strip *{transition:none!important;animation:none!important}}
+/* a heading too long for the space beside its figure keeps its line, and the figure goes under it */
+#slab .head{flex-wrap:wrap;column-gap:12px}
+#slab .head .big{margin-left:auto}
+.notewords:not(:empty){padding:10px 16px}
+/* what was stopped or finished is read whole, not cut off after one line */
+#strip{padding-top:7px;padding-bottom:7px}
+#strip .count2 .big{line-height:24px}
+#strip .done:not(.pk-next):not(.pk-fin) p.latest{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}

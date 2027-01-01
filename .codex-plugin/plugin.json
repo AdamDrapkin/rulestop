@@ -1,0 +1,11 @@
+{
+  "name": "rulestop",
+  "version": "1.0.0",
+  "description": "Turn written rules into checks that can refuse an action before it runs.",
+  "license": "MIT",
+  "author": {
+    "name": "Adam Drapkin"
+  },
+  "hooks": "./hooks/codex.json",
+  "skills": "./skills/"
+}

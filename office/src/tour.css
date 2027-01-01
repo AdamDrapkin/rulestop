@@ -1,0 +1,13 @@
+#tour{position:fixed;inset:0;z-index:1000}
+#tour .tour-ring{position:fixed;box-sizing:border-box;border:3px solid #FFE7A0;border-radius:12px;box-shadow:0 0 0 200vmax rgb(0 0 0/.55);pointer-events:none}
+#tour .tour-ring.tour-also{box-shadow:none}
+#tour .tour-card{position:fixed;box-sizing:border-box;overflow:auto;padding:16px;border-radius:16px;background:#FFFDF8;color:#1E1B16;font:400 14px/20px var(--font,system-ui,sans-serif)}
+#tour h2{margin:0 0 6px;font-size:18px;line-height:24px}
+#tour p{margin:0}
+#tour .tour-n{font-size:12px;color:#5A5245}
+#tour .tour-do{display:flex;gap:8px;margin-top:12px}
+#tour .tour-do span{flex:1}
+#tour button{min-width:64px;height:36px;border-radius:10px;border:1px solid #1E1B16;background:none;color:#1E1B16;cursor:pointer}
+#tour button[data-t=next]{background:#1E1B16;color:#FFFDF8}
+#tour button:disabled{opacity:.4;cursor:default}
+#tour button:focus-visible{outline:3px solid #8A5A00;outline-offset:2px}

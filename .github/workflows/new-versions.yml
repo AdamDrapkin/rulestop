@@ -1,0 +1,59 @@
+name: new-versions
+
+# Weekly: the scripted real-tool tests (tests/real/, a stand-in model: no model, account, key or secret) on the newest
+# version of each tool, with 3.12 and with the newest Python. Each job's summary says which version broke what.
+# The schedule does nothing while the repository is private.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  newest:
+    # a payload that does not say "public" runs nothing on the schedule
+    if: github.event_name != 'schedule' || github.event.repository.visibility == 'public'
+    name: ${{ matrix.tool }}, Python ${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [claude, codex, gemini, copilot, grok]
+        python: ["3.12", "3.x"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: The newest version, from its maker's npm package
+        if: matrix.tool != 'grok'
+        shell: bash
+        run: |
+          case "${{ matrix.tool }}" in
+            claude) npm install -g @anthropic-ai/claude-code@latest ;;
+            codex) npm install -g @openai/codex@latest ;;
+            gemini) npm install -g @google/gemini-cli@latest ;;
+            copilot) npm install -g @github/copilot@latest ;;
+          esac
+      - name: The newest Grok Build, from its maker's installer
+        if: matrix.tool == 'grok'
+        shell: bash
+        run: |
+          curl -fsSL https://x.ai/cli/install.sh | bash
+          echo "$HOME/.grok/bin" >> "$GITHUB_PATH"
+      - name: Every check (ends with 1 on a row not held or a harmless twin stopped)
+        id: run
+        shell: bash
+        run: python -B tests/real/run.py ${{ matrix.tool }}
+      - name: Say which version broke what
+        if: always()
+        shell: bash
+        run: python -B tests/real/broke.py ${{ matrix.tool }} "${{ steps.run.outcome }}" >> "$GITHUB_STEP_SUMMARY"

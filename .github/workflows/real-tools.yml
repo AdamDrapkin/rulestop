@@ -1,0 +1,211 @@
+name: real-tools
+
+# Started by hand only. The real tools against the stand-in model (tests/real/): no model, account, key or secret.
+# Each job's results.json holds the new rows of its own tool; the other rows in it are the older ones.
+# One tool can be started alone (the "tool" choice). OpenClaw, OpenCode and Hermes Agent have jobs of their own: one
+# that will not install is skipped there ("not tried") and turns no other job red.
+on:
+  workflow_dispatch:
+    inputs:
+      systems:
+        description: Which systems to run on
+        type: choice
+        default: '["ubuntu-latest","windows-latest"]'
+        options:
+          - '["ubuntu-latest","windows-latest"]'
+          - '["ubuntu-latest"]'
+          - '["windows-latest"]'
+          - '["macos-latest"]'
+          - '["ubuntu-latest","windows-latest","macos-latest"]'
+      tool:
+        description: Which tool to run
+        type: choice
+        default: all
+        options: [all, claude, codex, gemini, copilot, grok, openclaw, opencode, hermes]
+
+permissions:
+  contents: read
+
+jobs:
+  real:
+    if: ${{ !contains('openclaw opencode hermes', inputs.tool) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.systems) }}
+        # one job for each tool, at the same time; the last one says why the others are not run here
+        tool: ${{ fromJSON(inputs.tool == 'all' && '["claude","codex","gemini","copilot","grok","cursor antigravity"]' || format('["{0}"]', inputs.tool)) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # the versions are the ones in tests/real/RESULTS.md
+      - name: Claude Code, Codex, the gemini command and Copilot CLI, from their makers' npm packages
+        shell: bash
+        run: npm install -g @anthropic-ai/claude-code@2.1.354 @openai/codex@0.179.0 @google/gemini-cli@0.74.1 @github/copilot@1.0.129
+      # if its maker no longer offers this version for a system the table says it is not installed there, and the others still run
+      - name: Grok Build, from its maker's installer
+        continue-on-error: true
+        shell: bash
+        run: |
+          curl -fsSL https://x.ai/cli/install.sh | bash -s 1.0.116
+          # on Windows bash says /c/Users/..., which no other program finds
+          if command -v cygpath >/dev/null; then cygpath -w "$HOME/.grok/bin"; else echo "$HOME/.grok/bin"; fi >> "$GITHUB_PATH"
+      - name: The runner's own tests
+        shell: bash
+        run: python -B -m unittest discover -s tests/real
+      - name: Every tool, every check (ends with 1 on a row not held or a harmless twin stopped)
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: python -B tests/real/run.py ${{ matrix.tool }}
+      - name: Keep the table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-tools-${{ matrix.os }}-${{ strategy.job-index }}
+          path: |
+            tests/real/RESULTS.md
+            tests/real/results.json
+
+  openclaw:
+    if: ${{ inputs.tool == 'all' || inputs.tool == 'openclaw' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.systems) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: OpenClaw, from its maker's npm package (docs.openclaw.ai/install)
+        continue-on-error: true
+        shell: bash
+        run: |
+          npm install -g openclaw@2026.12.18 --allow-scripts=openclaw
+      - name: The runner's own tests
+        shell: bash
+        run: python -B -m unittest discover -s tests/real
+      - name: Every check (a program that did not install is skipped, and its rows stay "not tried")
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then program="$(cygpath -w "$(npm prefix -g)")\\openclaw.cmd"
+          else program="$(npm prefix -g)/bin/openclaw"; fi
+          python -B tests/real/run.py openclaw --openclaw "$program" --seconds 180
+      - name: Keep the table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-tools-${{ matrix.os }}-openclaw
+          path: |
+            tests/real/RESULTS.md
+            tests/real/results.json
+
+  opencode:
+    if: ${{ inputs.tool == 'all' || inputs.tool == 'opencode' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.systems) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: OpenCode, from its maker's npm package (opencode.ai/docs says its binary is the way on Windows)
+        continue-on-error: true
+        shell: bash
+        run: |
+          npm install -g @opencode/cli@2.6.7
+      - name: The runner's own tests
+        shell: bash
+        run: python -B -m unittest discover -s tests/real
+      - name: Every check (a program that did not install is skipped, and its rows stay "not tried")
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          program="$(npm root -g)/@opencode/cli/bin/opencode.exe"
+          if [ "$RUNNER_OS" = Windows ]; then program="$(cygpath -w "$program")"; fi
+          python -B tests/real/run.py opencode --opencode "$program" --seconds 180
+      - name: Keep the table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-tools-${{ matrix.os }}-opencode
+          path: |
+            tests/real/RESULTS.md
+            tests/real/results.json
+
+  hermes:
+    if: ${{ inputs.tool == 'all' || inputs.tool == 'hermes' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.systems) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Hermes Agent v1.0.8, by its maker's installer (github.com/NousResearch/hermes-agent)
+        continue-on-error: true
+        shell: bash
+        run: |
+          # the commit of tag v1.0.8, the one tried on a Mac
+          commit=a6a705983d77be85fa50121eb5f7768f4f6c321d
+          raw=https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.8/scripts
+          if [ "$RUNNER_OS" = Windows ]; then
+            curl -fsSL "$raw/install.ps1" -o "$RUNNER_TEMP/install.ps1"
+            pwsh -NoProfile -File "$(cygpath -w "$RUNNER_TEMP/install.ps1")" -Commit "$commit" -NonInteractive -SkipBrowser -SkipComputerUse -NoGatewayService -HermesHome "$(cygpath -w "$HOME/hermes-ci")"
+          else
+            curl -fsSL "$raw/install.sh" | bash -s -- --commit "$commit" --non-interactive --skip-browser --skip-computer-use --no-gateway-service --hermes-home "$HOME/hermes-ci"
+          fi
+      - name: The runner's own tests
+        shell: bash
+        run: python -B -m unittest discover -s tests/real
+      - name: Every check (a program that did not install is skipped, and its rows stay "not tried")
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          # the program inside its own environment: the runner gives it a made-up HOME and HERMES_HOME
+          program="$(find "$HOME/hermes-ci/installs" \( -path '*/venv/bin/hermes' -o -path '*/venv/Scripts/hermes.exe' \) 2>/dev/null | head -n 1)"
+          if [ "$RUNNER_OS" = Windows ] && [ -n "$program" ]; then program="$(cygpath -w "$program")"; fi
+          python -B tests/real/run.py hermes --hermes "$program" --seconds 180
+      - name: Keep the table
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-tools-${{ matrix.os }}-hermes
+          path: |
+            tests/real/RESULTS.md
+            tests/real/results.json

@@ -1,0 +1,8 @@
+name: rulestop
+version: 1.0.0
+description: "Asks Rulestop's checks before an action and before a reply ends."
+provides_hooks:
+  - pre_tool_call
+  - post_tool_call
+  - pre_verify
+  - transform_llm_output

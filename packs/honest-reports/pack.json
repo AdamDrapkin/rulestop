@@ -1,0 +1,3 @@
+{"title": "Honest reports: a reply that says tests passed, or something was pushed, sent, attached or done, when the session's record shows no such thing.",
+ "checks": ["tests", "pushed", "sent", "attached", "done"],
+ "settings": {"mode": "warn"}}

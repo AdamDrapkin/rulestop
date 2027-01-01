@@ -1,0 +1,19 @@
+{
+  "ask": false,
+  "test_command": "",
+  "test_seconds": 600,
+  "main_branch": "",
+  "kill": false,
+  "gate": [
+    "merge",
+    "push",
+    "deploy"
+  ],
+  "groups": {
+    "gate": "block",
+    "protect": "block",
+    "rules-rows": "block",
+    "attachment": "block",
+    "figures": "watch"
+  }
+}
