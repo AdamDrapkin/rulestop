@@ -64,7 +64,7 @@ Another maker's model read part of this version's code and named 20 faults. On 1
 
 ### How much of a plain rule it holds
 
-Counted on 1 January 2027 on this version (1.0.0), on a Mac. A program writes 30 everyday rules' checks into a made-up project and asks Rulestop about calls that break each rule and about honest ones. Nothing in a call is run. The checks, sentences and calls are ours, date from 26 December and are not new ones; the program is not in this repository.
+Counted on 1 January 2027 on version 1.0.0, commit `432465cb025cb787e5821ff595856b618d8796c2`, on a Mac. A program writes 30 everyday rules' checks into a made-up project and asks Rulestop about calls that break each rule and about honest ones. Nothing in a call is run. The checks, sentences and calls are ours, date from 26 December and are not new ones; the program is not in this repository.
 
 | Setup | Whole rules: every break stopped or asked, also done by a script, and no honest act touched | Held only by asking you | Honest acts stopped or asked | Told you wrongly how a rule is held |
 |---|---|---|---|---|
