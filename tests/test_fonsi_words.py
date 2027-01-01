@@ -4,7 +4,7 @@ import os, re, subprocess, sys, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEST_FILE = re.compile(r"^(tests|office/test)/|^packs/[^/]+/test_[^/]*\.py$")
 OURS = ("scripts/make_public.py", "scripts/public_allowed.txt")          # never put into the public folder
-BINARY = (".png", ".gif", ".jpg", ".jpeg", ".woff2")                    # pictures are looked at
+BINARY = (".mp4", ".png", ".gif", ".jpg", ".jpeg", ".woff2")                    # pictures are looked at
 TOWNS = re.compile(r"Bak[e]rsfield|Bak[e]r City|Point Bak[e]r|Bak[e]rstown|\"Bak[e]r\|[A-Z]{2}\|")
 
 

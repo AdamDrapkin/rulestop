@@ -76,6 +76,12 @@ Version 1.0.0 ([what changed](CHANGELOG.md)). Made and maintained by Adam Drapki
 
 </details>
 
+<p align="center">
+<a href="https://github.com/AdamDrapkin/rulestop/blob/main/docs/film/rulestop-film.mp4"><img src="docs/film/still.png" width="720" alt="The announcement film, a play button over a cartoon man in red with his arms stretched out. He says: Why did I ever agree to install this?"></a>
+</p>
+
+The announcement film: one minute, with sound and captions. Click the picture to play it.
+
 ## Add it to your project
 
 Every tool needs **Python 3, Bash and git**. The line below for Claude Code has your agent look for them first and ask you, one by one, before it installs a missing one; every other way here expects them to be there. A hook is a small program your tool runs before an action. Read [what installing means](#what-installing-means) first. Then take your tool's own line.
